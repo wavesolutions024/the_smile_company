@@ -118,6 +118,10 @@ const HeaderNew = () => {
       label: "TECHNOLOGY",
       children: [
         {
+          label: "TECHNOLOGY OVERVIEW",
+          to: "/technologies",
+        },
+        {
           label: "CBCT 3D IMAGING",
           to: "/cbct-3d-machine",
         },

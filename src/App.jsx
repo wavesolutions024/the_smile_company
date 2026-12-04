@@ -48,6 +48,7 @@ import GbtCleaning from "./pages/technology/gbt cleaning/GbtCleaning";
 import GbtMachine from "./pages/technology/gbt machine/GbtMachine";
 import DentalLoupes from "./pages/technology/dental loupes/DentalLoupes";
 import LaughingGas from "./pages/technology/laughing gas/LaughingGas";
+import Technologies from "./pages/technology/Technologies";
 import DentalTourism from "./pages/dental tourism/DentalTourism";
 import OurWork from "./pages/our work/OurWork";
 import DentalImplantsTreatment from "./pages/services/dental implants treatment/DentalImplantsTreatment";
@@ -117,6 +118,7 @@ function AppLayout() {
         <Route element={<OurWork />} path="/our-work" />
         <Route element={<DentalLasersServices />} path="/dental-lasers-services" />
         {/* technology  */}
+        <Route element={<Technologies />} path="/technologies" />
         <Route element={<Cbct />} path="/cbct-3d-machine" />
         <Route element={<IntraOralScanning />} path="/intra-oral-scanning" />
         <Route element={<DentalLasers />} path="/dental-lasers" />
