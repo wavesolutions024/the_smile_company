@@ -1,9 +1,5 @@
 import React from "react";
 import "./PageTop.scss";
-import { MdKeyboardDoubleArrowRight } from "react-icons/md";
-import smile_img from "../../assets/page-top/page_top.webp";
-import teeth1 from "../../assets/page-top/teeth.webp";
-import teeth2 from "../../assets/page-top/teeth1.webp";
 import { Link } from "react-router-dom";
 
 const PageTop = ({

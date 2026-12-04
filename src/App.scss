@@ -26,7 +26,7 @@ body {
 }
 
 .parent {
-  width: 100% !important;
+  width: 100%;
 
   .cont {
     max-width: var(--max-width);
@@ -40,25 +40,36 @@ h2,
 h3,
 h4,
 h5 {
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", sans-serif !important;
   line-height: 110%;
 }
 
 p {
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", sans-serif !important;
   font-size: 16px;
   letter-spacing: 0.7px;
   word-spacing: 1px;
   color: var(--text);
   line-height: 25px;
 }
+span{
+  font-family: "Poppins", sans-serif !important;
 
-li{
+}
+
+li {
   color: var(--text);
 }
 
 a {
   font-family: "Poppins", sans-serif;
+}
+
+.strongg {
+  background: linear-gradient(to bottom, #000000, #a5615c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .bg-img-cover {
@@ -91,6 +102,23 @@ a {
   }
 }
 
+.btn1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 30px;
+  background: transparent;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 25px;
+  text-decoration: none;
+  border: 1px solid var(--white);
+  transition: var(--trans);
+  cursor: pointer;
+
+}
+
 h2 {
   color: var(--accent) !important;
   font-size: 36px;
@@ -102,18 +130,15 @@ h2 {
   }
 }
 
+.swiper-horizontal > .swiper-pagination-bullets,
+.swiper-pagination-horizontal.swiper-pagination-bullets {
+  .swiper-pagination-bullet {
+    background: var(--accent);
+  }
+}
 
-.swiper-horizontal > .swiper-pagination-bullets, .swiper-pagination-horizontal.swiper-pagination-bullets {
-    .swiper-pagination-bullet {
-background: var(--accent);
-
-    }
-    }
-
-
-
-    @media(max-width : 550px){
-      .why_chose{
-        font-size: 16px !important;
-      }
-    }
+@media (max-width: 550px) {
+  .why_chose {
+    font-size: 16px !important;
+  }
+}

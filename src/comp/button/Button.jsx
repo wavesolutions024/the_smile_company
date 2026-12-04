@@ -5,10 +5,8 @@ import { Link } from 'react-router-dom'
 const Button = ({text,path}) => {
   return (
     <>
-      <Link to={path || "/contact-us"} class="btn">
-        <span>
-            <img src={teeth} alt=""/>
-        </span>
+      <Link to={path || "/contact-us"} className="btn">
+       
         <p className='btn_text'> {text || "Contact Us"}</p>
       </Link>
     </>

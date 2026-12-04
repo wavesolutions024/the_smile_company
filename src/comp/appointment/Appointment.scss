@@ -1,79 +1,86 @@
 .appointment_section {
-  background: url("../../assets/appointment/bg.webp");
   position: relative;
   overflow: hidden;
-  padding: 150px 0px;
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--accent);
-    z-index: 0;
-  }
+  padding: 64px 20px;
+  background: #f8efe7;
 }
 
 .appointment_container {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  align-items: center;
-  gap: 40px;
-  max-width: 1200px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: stretch;
+  gap: 0;
+  max-width: 1400px;
   margin: 0 auto;
   position: relative;
   z-index: 1;
+  overflow: hidden;
+  border-radius: 36px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(78, 48, 37, 0.12);
 
   @media (max-width: 968px) {
     grid-template-columns: 1fr;
+    max-width: 760px;
   }
 
   .appointment_form_wrapper {
     width: 100%;
+    padding: clamp(32px, 5vw, 72px);
+
+    .appointment_eyebrow {
+      display: block;
+      margin-bottom: 16px;
+      color: #c28f70;
+      font-size: 13px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+    }
+
     .appointment_title {
-      font-size: 50px;
-      max-width: 20ch;
-      font-weight: 900;
-      color: var(--white);
-      margin-bottom: 40px;
-      line-height: 1.2;
+      max-width: 19ch;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: clamp(34px, 3.2vw, 48px);
+      font-variant: small-caps;
+      font-weight: 600;
+      line-height: 1.12;
+
+      &::after {
+        content: "";
+        display: block;
+        width: 116px;
+        height: 1px;
+        margin-top: 22px;
+        background: #c28f70;
+      }
 
       @media (max-width: 768px) {
         font-size: 36px;
       }
     }
 
+    .appointment_description {
+      max-width: 58ch;
+      margin-bottom: 28px;
+      color: #88766e;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
     .appointment_form {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 14px;
     }
 
     .form_row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-
-      &:first-child {
-        grid-template-columns: 1fr 1fr 1fr;
-      }
-
-      &:last-child {
-        grid-template-columns: 1fr 1fr auto;
-      }
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
 
       @media (max-width: 768px) {
         grid-template-columns: 1fr;
-
-        &:first-child {
-          grid-template-columns: 1fr;
-        }
-
-        &:last-child {
-          grid-template-columns: 1fr;
-        }
       }
     }
 
@@ -85,29 +92,37 @@
       .form_icon {
         position: absolute;
         right: 15px;
+        color: #c28f70;
         font-size: 18px;
-        // pointer-events: none;
-        opacity: 0.6;
+        opacity: 0.9;
+        pointer-events: none;
 
         &.date_iconn {
           cursor: pointer;
+          pointer-events: auto;
         }
         & svg {
-          fill: #dbd9d9;
+          fill: currentColor;
         }
       }
     }
 
     .form_input {
       width: 100%;
-      padding: 14px 45px 14px 18px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
+      min-height: 54px;
+      padding: 14px 45px 14px 16px;
+      border: 1px solid #e8d9d0;
       border-radius: 12px;
-      background: transparent;
-      color: #ffffff;
+      background: #fffdfb;
+      color: #4c332d;
       font-size: 14px;
-      font-family: inherit;
-      transition: all 0.3s ease;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+      &:focus {
+        border-color: #c28f70;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(194, 143, 112, 0.14);
+      }
 
       &.date_input {
         appearance: none;
@@ -128,34 +143,25 @@
       }
 
       &::placeholder {
-        color: rgba(255, 255, 255, 0.7);
+        color: #9a8880;
       }
-
-      // &::-webkit-calendar-picker-indicator {
-      //   filter: invert(1);
-      //   opacity: 0.6;
-      //   cursor: pointer;
-      // }
 
       &.form_select {
         appearance: none;
         padding-right: 40px;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='rgba(255,255,255,0.7)' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239a7867' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
         background-repeat: no-repeat;
         background-position: right 12px center;
       }
 
       &.form_select {
         option {
-          color: var(--accent);
+          color: #4c332d;
           background-color: #fff;
         }
 
         &::-ms-expand {
           display: none;
-          .opt {
-            background-color: red;
-          }
         }
       }
     }
@@ -164,23 +170,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      padding: 14px 30px;
-      background: #ffffff;
-      color: #1f2b5e;
+      gap: 14px;
+      width: 100%;
+      min-height: 54px;
+      padding: 10px 24px;
+      background: linear-gradient(105deg, #a5615c, #c28f70);
+      color: #fff;
       border: none;
-      border-radius: 12px;
+      border-radius: 999px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
       white-space: nowrap;
-      height: fit-content;
+      height: 54px;
 
       .btn_arrow {
         font-size: 18px;
-        background: var(--accent);
-        color: #ffffff;
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
         width: 30px;
         height: 30px;
         border-radius: 50%;
@@ -192,45 +200,57 @@
       }
 
       &:hover {
-        background: #ffffff;
-        transform: translateX(5px);
-
-        .btn_arrow {
-          background: var(--accent2);
-        }
+        box-shadow: 0 10px 24px rgba(76, 51, 45, 0.18);
+        transform: translateY(-2px);
       }
 
       @media (max-width: 768px) {
-        width: 100%;
+        justify-content: space-between;
       }
     }
   }
 
   .appointment_image_box {
+    position: relative;
     width: 100%;
+    min-height: 620px;
     height: 100%;
-    display: flex;
-    align-items: center; // FIX: was flex-end
-    justify-content: flex-end;
     overflow: hidden;
 
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(76, 51, 45, 0.04),
+        rgba(76, 51, 45, 0.2)
+      );
+      pointer-events: none;
+    }
+
     img {
-      width: auto;
-      max-height: 420px;
-      object-fit: contain;
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 620px;
+      object-fit: cover;
+      object-position: center;
     }
 
     @media (max-width: 968px) {
-      justify-content: center;
-
+      min-height: 360px;
       img {
-        height: 300px;
-        width: 100%;
+        min-height: 360px;
       }
     }
 
     @media (max-width: 600px) {
-      height: 300px;
+      min-height: 280px;
+
+      img {
+        min-height: 280px;
+      }
     }
   }
 }
@@ -271,18 +291,18 @@
 
 @media (max-width: 550px) {
   .appointment_section {
-    padding: 50px 0px 0px 0px;
+    padding: 32px 16px;
 
     .appointment_container {
+      border-radius: 24px;
+
       .appointment_form_wrapper {
+        padding: 30px 22px;
+
         .appointment_title {
-          font-size: 30px;
+          font-size: 32px;
           max-width: 100%;
         }
-      }
-
-      .appointment_image_box {
-
       }
     }
   }

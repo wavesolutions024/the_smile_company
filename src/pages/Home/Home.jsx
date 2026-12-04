@@ -49,9 +49,10 @@ import {
   FaStar,
 } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
-import img1 from "../../assets/before_after/img1.jpg";
-import img2 from "../../assets/before_after/img2.jpg";
-import img3 from "../../assets/before_after/img3.jpg";
+import before from "../../assets/before_after/before.jpg";
+import after from "../../assets/before_after/after.jpg";
+import aboutBefore from "../../assets/about_page/before1.webp";
+import aboutAfter from "../../assets/about_page/after1.webp";
 import CountUp from "react-countup";
 import { useInView } from "react-intersection-observer";
 
@@ -190,7 +191,10 @@ const Home = () => {
     },
   ];
 
-  const data = [img1, img2, img3, img1, img2, img3, img1, img2, img3];
+  const data = [
+    { before, after },
+    { before: aboutBefore, after: aboutAfter },
+  ];
 
   const counter = [
     {
@@ -209,30 +213,6 @@ const Home = () => {
       title: "Winning Awards",
       count: 10,
       icon: icon3,
-    },
-  ];
-
-  const doctors = [
-    {
-      name: "Dr. Aneesha Sharma",
-      title: "Cosmetic Dentist",
-      image: doctorImg,
-      description:
-        "Expert in smile design and minimal invasive cosmetic dental care.",
-    },
-    {
-      name: "Dr. Onkar Patel",
-      title: "Implant Specialist",
-      image: doctorImg,
-      description:
-        "Experienced implant surgeon focused on comfortable patient outcomes.",
-    },
-    {
-      name: "Dr. Riya Mehra",
-      title: "Laser Dentistry",
-      image: doctorImg,
-      description:
-        "Provides advanced laser dentistry and pain-free treatments.",
     },
   ];
 
@@ -324,7 +304,6 @@ const Home = () => {
       img1: review3,
       img2: review4,
     },
-    
   ];
 
   const { ref, inView } = useInView({
@@ -506,7 +485,7 @@ const Home = () => {
             </div>
             <div className="ab_right">
               <h1>
-                Creating Beautiful Smiles Through Excellence, Innovation & Care
+                Creating Beautiful Smiles Through <span className="strongg">Excellence, Innovation & Care</span>
               </h1>
               <p>
                 At <b>Denza Dental Center</b>, we believe every smile deserves
@@ -522,31 +501,7 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="abt_bottom_sec">
-            <div className="count_main" ref={ref}>
-              {counter.map((item, index) => (
-                <div className="abt_sec sec1" key={index}>
-                  <div className="left">
-                    <div className="icon">
-                      <img src={item.icon} alt="" />
-                    </div>
-                  </div>
-
-                  <div className="right">
-                    <h1>
-                      {inView && (
-                        <CountUp start={0} end={item.count} duration={2} />
-                      )}
-                      {item.suffix || ""}+
-                    </h1>
-
-                    <span className="service_name">{item.title}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div class="th_section">
+          {/* <div class="th_section">
             <h2 className="abt_th_h">
               <FaQuoteLeft /> Best Dental Clinic in Kharadi, Pune —
               International Smile Makeover & Implant Centre <FaQuoteRight />
@@ -559,12 +514,32 @@ const Home = () => {
               implant technology, and a comfort-first approach for every patient
               who walks through our doors.
             </p>
-          </div>
+          </div> */}
+        </div>
+      </div>
+
+      <div className="home-counter">
+        <div className="home-counter__items" ref={ref}>
+          {counter.map((item, index) => (
+            <div className="home-counter__item" key={index}>
+              <div className="home-counter__content">
+                <h1 className="home-counter__value">
+                  {inView && (
+                    <CountUp start={0} end={item.count} duration={2} />
+                  )}
+                  {item.suffix || ""}+
+                </h1>
+
+                <span className="home-counter__label">{item.title}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
       {/* meet our doctors */}
-      <section className="top_dentists">
+      <section className="top_dentists" data-aos="fade-up"
+        data-aos-delay="100">
         <div className="container">
           <div className="top_dentists_wrapper">
             {/* Left Images */}
@@ -580,7 +555,7 @@ const Home = () => {
 
             {/* Right Content */}
             <div className="dentists_content">
-              <h2>Meet Our Expert Dentists</h2>
+              <h2>Meet Our Skilled <span className="strongg" >Dental Experts</span></h2>
 
               <p
                 style={{
@@ -593,13 +568,13 @@ const Home = () => {
               </p>
 
               <p>
-                At <b style={{ color: "var(--bg_color)" }}>Denza Dental</b>,
+                At <b style={{ color: "var(--accent)" }}>Denza Dental</b>,
                 exceptional care begins with experienced hands.
-                <b style={{ color: "var(--bg_color)" }}>
+                <b style={{ color: "var(--accent)" }}>
                   Dr. Hemant Thodsare
                 </b>{" "}
                 and{" "}
-                <b style={{ color: "var(--bg_color)" }}>
+                <b style={{ color: "var(--accent)" }}>
                   Dr. Devika Kalaskar- Thodsare
                 </b>{" "}
                 are committed to providing personalized, ethical, and
@@ -626,7 +601,7 @@ const Home = () => {
 
       {/* blog and news */}
 
-      <div
+      {/* <div
         className="blog_parent parent"
         data-aos="fade-up"
         data-aos-delay="300"
@@ -656,7 +631,7 @@ const Home = () => {
             ))}
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* video testimonials */}
       <div data-aos="fade-up" data-aos-delay="400">
@@ -713,7 +688,7 @@ const Home = () => {
       >
         <div className="feature_cards_cont cont">
           <div className="section_header">
-            <h1>Exceptional Dental Care With Every Visit</h1>
+            <h1>Exceptional Dental Care With <span className="strongg"> Every Visit</span></h1>
             <p>
               Our promise: modern treatments, expert teams, and comfort-centered
               care for every patient.
@@ -738,8 +713,7 @@ const Home = () => {
         data-aos-delay="200"
       >
         <div class="why_choose_cont cont">
-          <h1>Why Choose Denza Dental Care </h1>
-          <p>Because every smile deserves exceptional care.</p>
+          <h1>Why Choose <span className="strongg">Denza Dental Care</span> </h1>
           <div className="wc_left_right">
             <div class="wc_left">
               <div class="accordian">
@@ -761,7 +735,7 @@ const Home = () => {
                         }
                       >
                         <div class="left">
-                          <h1 className="why_chose"> {item.title} </h1>
+                          {/* <h1 className="why_chose"> {item.title} </h1> */}
                           <p>{item.description}</p>
                         </div>
                         <div class="rg_image">
@@ -777,6 +751,7 @@ const Home = () => {
         </div>
       </div>
 
+      {/* before after gallery */}
       <div
         class="parent before_after_gallery_parent"
         data-aos="fade-up"
@@ -786,7 +761,7 @@ const Home = () => {
         <div class="cont before_after_gallery_cont">
           <div className="results-section">
             <div className="header">
-              <h1>Real People Real Results.</h1>
+              <h1>Real People <span className="strongg">Real Results</span></h1>
               <div className="nav-buttons">
                 <button className="prev">←</button>
                 <button className="next">→</button>
@@ -796,7 +771,7 @@ const Home = () => {
             <Swiper
               modules={[Navigation]}
               spaceBetween={20}
-              slidesPerView={4}
+              slidesPerView={1.8}
               navigation={{
                 nextEl: ".next",
                 prevEl: ".prev",
@@ -808,8 +783,8 @@ const Home = () => {
               breakpoints={{
                 0: { slidesPerView: 1 },
                 600: { slidesPerView: 2 },
-                900: { slidesPerView: 3 },
-                1200: { slidesPerView: 4 },
+                900: { slidesPerView: 2 },
+                1200: { slidesPerView: 2 },
               }}
             >
               {data.map((item, index) => {
@@ -831,19 +806,28 @@ const Home = () => {
                         onTouchMove={(e) => handleSliderMove(e, index)}
                         onTouchStart={(e) => handleSliderMove(e, index)}
                       >
-                        <img src={item} alt="after" className="after-image" />
+                        <img
+                          src={item.after}
+                          alt="After treatment"
+                          className="after-image"
+                        />
 
                         <div
                           className="before-wrapper"
                           style={{
-                            width: `${100 - position}%`,
+                            clipPath: `inset(0 ${100 - position}% 0 0)`,
                           }}
                         >
                           <img
-                            src={item}
-                            alt="before"
+                            src={item.before}
+                            alt="Before treatment"
                             className="before-image"
                           />
+                        </div>
+
+                        <div className="comparison-labels" aria-hidden="true">
+                          <span>Before</span>
+                          <span>After</span>
                         </div>
 
                         <div
@@ -883,18 +867,19 @@ const Home = () => {
           </div>
         </div>
       </div>
+
       <div
         class="why_choose_parent bg-img-cover parent"
         data-aos="fade-up"
         data-aos-delay="200"
       >
-        <div class="why_choose_cont cont">
-          <h1>Frequently Asked Questions</h1>
+        <div className="why_choose_cont cont">
+          <h1>Frequently Asked <span className="strongg">Questions</span></h1>
           <div className="wc_left_right">
-            <div class="wc_left">
-              <div class="accordian">
+            <div className="wc_left">
+              <div className="accordian">
                 {accordianContent?.map((item, index) => (
-                  <div class="accordian_item">
+                  <div className="accordian_item">
                     <div
                       class="accordian_title"
                       onClick={() => setLeftAccordion(index)}
@@ -911,7 +896,7 @@ const Home = () => {
                         }
                       >
                         <div class="left">
-                          <h1> {item.title} </h1> <p>{item.description}</p>
+                          <p>{item.description}</p>
                         </div>
                         {/* <div class="rg_image">
                           <img src={img4} alt="" />

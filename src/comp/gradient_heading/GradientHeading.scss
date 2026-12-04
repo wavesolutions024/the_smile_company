@@ -1,0 +1,19 @@
+
+.gradient_heading {
+  background: linear-gradient(
+    to right,
+    #703c39 0%,
+    #65463a 45%,
+    #a5615c 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  color: transparent;
+  font-family: inherit;
+  font-weight: 900;
+  font-size:50px;
+  line-height: 1.2;
+}

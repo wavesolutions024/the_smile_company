@@ -1,9 +1,8 @@
 import React, { useState, useRef } from "react";
 import "./Appointment.scss";
 import { IoArrowForward } from "react-icons/io5";
-// import dr_appoint from "../../assets/appointment/doctors.webp";
-import dr_appoint from "../../assets/home/apointment_img.png";
-import { FaUser, FaEnvelope, FaCalendarAlt } from "react-icons/fa";
+import appointmentImage from "../../assets/hero_section/clinic_img2.jpg";
+import { FaUser, FaEnvelope } from "react-icons/fa";
 import { BsFillCalendarDateFill } from "react-icons/bs";
 
 const Appointment = () => {
@@ -55,9 +54,14 @@ const Appointment = () => {
 
   return (
     <div className="appointment_section parent">
-      <div className="appointment_container cont">
+      <div className="appointment_container">
         <div className="appointment_form_wrapper">
-          <h1 className="appointment_title">Make An Appointment</h1>
+          <span className="appointment_eyebrow">Visit Us</span>
+          <h1 className="appointment_title">Begin Your Smile Journey</h1>
+          <p className="appointment_description">
+            Book a complimentary consultation and let our specialists craft a
+            plan as unique as your smile.
+          </p>
 
           <form className="appointment_form" onSubmit={Submit}>
             <div className="form_row">
@@ -86,7 +90,9 @@ const Appointment = () => {
                   <FaEnvelope />
                 </span>
               </div>
+            </div>
 
+            <div className="form_row">
               <div className="form_group">
                 <input
                   id="appointment-date"
@@ -140,9 +146,7 @@ const Appointment = () => {
                   <BsFillCalendarDateFill />
                 </label>
               </div>
-            </div>
 
-            <div className="form_row">
               <div className="form_group">
                 <select
                   name="Dental_Concern"
@@ -157,7 +161,9 @@ const Appointment = () => {
                   ))}
                 </select>
               </div>
+            </div>
 
+            <div className="form_row">
               <div className="form_group">
                 <select
                   name="Dr_Name"
@@ -186,7 +192,10 @@ const Appointment = () => {
         </div>
 
         <div className="appointment_image_box">
-          <img src={dr_appoint} alt="Doctor" />
+          <img
+            src={appointmentImage}
+            alt="Denza Dental Center clinic interior"
+          />
         </div>
       </div>
     </div>
