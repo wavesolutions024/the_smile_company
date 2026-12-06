@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import PageTop from "../../comp/page_top/PageTop";
+import PageTopBanner from "../../comp/page_top/PageTopBanner";
 import beforeImg from "../../assets/about_page/before1.webp";
 import afterImg from "../../assets/about_page/after1.webp";
 import "./About.scss";
@@ -188,25 +188,11 @@ const About = () => {
         <meta property="og:locale" content="en_IN" />
       </Helmet>
 
-      {/* <PageTop title="About Us" /> */}
-
-      <div className="parent dental_tourish_parent">
-        <div className="overlay"></div>
-
-        <div className="cont dental_tourish_cont">
-          <div className="hero_content">
-            <h1>
-              Precision. Ethics. Comfort.
-              <br /> Dentistry designed around you.
-            </h1>
-            {/* <p>Specialist-led dental care in Kharadi, Pune </p> */}
-            <p>
-              Recognized as the Best Dental Clinic in Kharadi for
-              specialist-led, ethics-first dentistry.
-            </p>
-          </div>
-        </div>
-      </div>
+      <PageTopBanner
+        title="About Us"
+        breadcrumbTitle="About Us"
+        subtitle="Precision. Ethics. Comfort. Dentistry designed around you."
+      />
 
       <div className="parent about_dr_parent">
         <div className="cont about_dr_cont">
@@ -775,24 +761,24 @@ const About = () => {
                       onClick={() => setLeftAccordion(index)}
                     >
                       <h1 className="why_chose"> {item.title} </h1>
-                      <div class="count"> {index + 1} </div>
+                      <div class="count" aria-hidden="true">
+                        {leftAccordion === index ? "−" : "+"}
+                      </div>
                     </div>
-                    {leftAccordion === index && (
-                      <div
-                        class={
-                          leftAccordion === index
-                            ? "accordian_desc active"
-                            : "accordian_desc"
-                        }
-                      >
+                    <div
+                      class={
+                        leftAccordion === index
+                          ? "accordian_desc active"
+                          : "accordian_desc"
+                      }
+                    >
                         <div class="left">
                           <h1> {item.title} </h1> <p>{item.description}</p>
                         </div>
                         <div class="rg_image">
                           <img src={img4} alt="" />
                         </div>
-                      </div>
-                    )}
+                    </div>
                   </div>
                 ))}
               </div>

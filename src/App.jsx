@@ -11,6 +11,7 @@ import Female from "./pages/dr-page/Female";
 import BlogDetails from "./pages/blog-details/BlogDetails";
 import ScrollToTop from "./pages/ScrollToTop";
 import GeneralDental from "./pages/services/general dental/GeneralDental";
+import Services from "./pages/services/Services";
 import RestorativeDentistry from "./pages/services/restorative dentistry/RestorativeDentistry";
 import CosmeticDentistry from "./pages/services/cosmetic dentistry/CosmeticDentistry";
 import OrthodonticTreatments from "./pages/services/orthodontic treatments/OrthodonticTreatments";
@@ -74,6 +75,7 @@ function AppLayout() {
         <Route element={<Home />} path="/" />
         <Route element={<About />} path="/about-us" />
         <Route element={<Contact />} path="/contact-us" />
+        <Route element={<Services />} path="/services" />
         <Route element={<GeneralDental />} path="/general-dental-services" />
         <Route element={<RestorativeDentistry />} path="/restorative-dentistry" />
         <Route element={<CosmeticDentistry />} path="/cosmetic-dentistry" />

@@ -10,6 +10,7 @@ import before2 from "../../assets/before_after/img2.jpg";
 import before3 from "../../assets/before_after/img3.jpg";
 import { useInView } from "react-intersection-observer";
 import { Helmet } from "react-helmet";
+import PageTopBanner from "../../comp/page_top/PageTopBanner";
 
 const OurWork = () => {
   const [activeFilter, setActiveFilter] = useState("All cases");
@@ -274,22 +275,12 @@ const OurWork = () => {
 
       </Helmet>
 
+
+
+
       <div>
-        <div className="parent dental_tourish_parent">
-          <div className="overlay"></div>
-
-          <div className="cont dental_tourish_cont">
-            <div className="hero_content">
-              <h1>Real cases. Real transformations. </h1>
-              <p>
-                A selection of patient outcomes from our clinic in Kharadi, Pune —
-                from smile makeovers to full mouth rehabilitation. Drag the slider
-                on any case to reveal the before & after.
-              </p>
-
-            </div>
-          </div>
-        </div>
+       
+       <PageTopBanner title="Our Work" />
 
         {/* counter */}
 

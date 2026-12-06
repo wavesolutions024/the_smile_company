@@ -6,7 +6,7 @@ import "swiper/css/navigation";
 import "./PediatricDentistry.scss";
 import img1 from "../../../assets/general_service/img.webp";
 import gallery1 from "../../../assets/about_page/after1.webp";
-import PageTop from "../../../comp/page_top/PageTop";
+import PageTopBanner from "../../../comp/page_top/PageTopBanner";
 import { Helmet } from "react-helmet";
 import SliderImg from "../../../comp/slider_img/SliderImg";
 
@@ -187,7 +187,7 @@ Center in Kharadi, Pune"
         />
         <meta property="og:locale" content="en_IN" />
       </Helmet>
-      <PageTop title="Making Dental Care Comfortable for Kids" />
+      <PageTopBanner title="Making Dental Care Comfortable for Kids" />
 
       <div className="parent second_parent11">
         <div className="cont second_cont11">

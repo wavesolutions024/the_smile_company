@@ -7,7 +7,7 @@ import "./GbtMachine.scss";
 import gallery1 from "../../../assets/about_page/after1.webp";
 import img4 from "../../../assets/about_section/img5.webp";
 import patientImg from "../../../assets/about_page/left1.png";
-import PageTop from "../../../comp/page_top/PageTop";
+import PageTopBanner from "../../../comp/page_top/PageTopBanner";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import SliderImg from "../../../comp/slider_img/SliderImg";
@@ -186,7 +186,7 @@ Pune"
           content="en_IN"
         />
       </Helmet>
-      <PageTop title="The Technology Behind Next-Generation Dental Cleaning" />
+      <PageTopBanner title="The Technology Behind Next-Generation Dental Cleaning" />
 
       <div className="parent second_parent_gbt">
         <div className="cont second_cont_gbt">

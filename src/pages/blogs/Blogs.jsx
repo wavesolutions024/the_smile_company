@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./Blogs.scss";
-import PageTop from "../../comp/page_top/PageTop";
+import PageTopBanner from "../../comp/page_top/PageTopBanner";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import Button from "../../comp/button/Button";
@@ -203,8 +203,7 @@ const Blogs = () => {
         <meta property="og:locale" content="en_IN" />
       </Helmet>
 
-      <PageTop title="Blogs" />
-
+      <PageTopBanner title="Blogs" breadcrumbTitle="Blogs" />
       <div
         className="blog_parent parent"
         data-aos="fade-up"

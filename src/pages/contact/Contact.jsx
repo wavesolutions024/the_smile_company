@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { FiClock, FiMail, FiPhone } from "react-icons/fi";
-import PageTop from "../../comp/page_top/PageTop";
 import "./Contact.scss";
 import Button from "../../comp/button/Button";
 import { Helmet } from "react-helmet";
@@ -296,24 +295,24 @@ const Contact = () => {
                       onClick={() => setLeftAccordion(index)}
                     >
                       <h1> {item.title} </h1>
-                      <div class="count"> {index + 1} </div>
+                      <div class="count" aria-hidden="true">
+                        {leftAccordion === index ? "−" : "+"}
+                      </div>
                     </div>
-                    {leftAccordion === index && (
-                      <div
-                        class={
-                          leftAccordion === index
-                            ? "accordian_desc active"
-                            : "accordian_desc"
-                        }
-                      >
+                    <div
+                      class={
+                        leftAccordion === index
+                          ? "accordian_desc active"
+                          : "accordian_desc"
+                      }
+                    >
                         <div class="left">
                           <h1> {item.title} </h1> <p>{item.description}</p>
                         </div>
                         <div class="rg_image">
                           <img src={img4} alt="" />
                         </div>
-                      </div>
-                    )}
+                    </div>
                   </div>
                 ))}
               </div>

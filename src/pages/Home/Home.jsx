@@ -154,7 +154,7 @@ const Home = () => {
   ];
   const whychooseaccordianContent = [
     {
-      title: "Internationally Experienced Dental Specialists",
+      title: "Global Dental Specialists",
       description:
         "Our team of highly qualified dentists brings international expertise and advanced clinical knowledge to every treatment. We stay updated with the latest global dental practices to ensure you receive world-class care with precision and excellence.",
       img: inter_exp,
@@ -184,7 +184,7 @@ const Home = () => {
       img: transperent,
     },
     {
-      title: "Kharadi's Trusted Choice for Dental Implants & Smile Makeovers ",
+      title: "Kharadi Smile Expertss ",
       description:
         "Patients across Kharadi and Pune choose Denza Dental Center as their preferred International Smile Makeover and Implant Centre — recognized as the Best Dental Clinic in Kharadi for combining internationally trained specialists, transparent pricing, and advanced technology under one roof. ",
       img: kharadi_last,
@@ -478,14 +478,15 @@ const Home = () => {
               <div className="image">
                 <img src={abt_img} alt="" />
 
-                <div className="round_image">
+                {/* <div className="round_image">
                   <img src={img5} alt="" />
-                </div>
+                </div> */}
               </div>
             </div>
             <div className="ab_right">
               <h1>
-                Creating Beautiful Smiles Through <span className="strongg">Excellence, Innovation & Care</span>
+                Creating Beautiful Smiles Through{" "}
+                <span className="strongg">Excellence, Innovation & Care</span>
               </h1>
               <p>
                 At <b>Denza Dental Center</b>, we believe every smile deserves
@@ -538,8 +539,7 @@ const Home = () => {
       </div>
 
       {/* meet our doctors */}
-      <section className="top_dentists" data-aos="fade-up"
-        data-aos-delay="100">
+      <section className="top_dentists" data-aos="fade-up" data-aos-delay="100">
         <div className="container">
           <div className="top_dentists_wrapper">
             {/* Left Images */}
@@ -555,7 +555,9 @@ const Home = () => {
 
             {/* Right Content */}
             <div className="dentists_content">
-              <h2>Meet Our Skilled <span className="strongg" >Dental Experts</span></h2>
+              <h2>
+                Meet Our Skilled <span className="strongg">Dental Experts</span>
+              </h2>
 
               <p
                 style={{
@@ -681,21 +683,25 @@ const Home = () => {
       </div>
 
       {/* fetures */}
-      <div
-        className="feature_cards_parent parent"
-        data-aos="fade-up"
-        data-aos-delay="200"
-      >
+      <div className="feature_cards_parent parent ">
+        <div className="features_overlay bg-img-cover"></div>
         <div className="feature_cards_cont cont">
           <div className="section_header">
-            <h1>Exceptional Dental Care With <span className="strongg"> Every Visit</span></h1>
-            <p>
+            <h1 data-aos="fade-up" data-aos-delay="100">
+              Exceptional Dental Care With{" "}
+              <span className="strongg"> Every Visit</span>
+            </h1>
+            <p data-aos="fade-up" data-aos-delay="200">
               Our promise: modern treatments, expert teams, and comfort-centered
               care for every patient.
             </p>
           </div>
 
-          <div className="feature_cards">
+          <div
+            className="feature_cards"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
             {featureCards.map((item, index) => (
               <div className="feature_card" key={index}>
                 <div className="icon">{item.icon}</div>
@@ -707,49 +713,33 @@ const Home = () => {
       </div>
 
       {/* why choose us */}
-      <div
-        class="why_choose_parent bg-img-cover parent"
-        data-aos="fade-up"
-        data-aos-delay="200"
+      <section
+        className="why-choose-cards parent"
+        aria-labelledby="why-choose-heading"
       >
-        <div class="why_choose_cont cont">
-          <h1>Why Choose <span className="strongg">Denza Dental Care</span> </h1>
-          <div className="wc_left_right">
-            <div class="wc_left">
-              <div class="accordian">
-                {whychooseaccordianContent?.map((item, index) => (
-                  <div class="accordian_item">
-                    <div
-                      class="accordian_title"
-                      onClick={() => setLeftAccordion(index)}
-                    >
-                      <h1 className="why_chose"> {item.title} </h1>
-                      <div class="count"> {index + 1} </div>
-                    </div>
-                    {leftAccordion === index && (
-                      <div
-                        class={
-                          leftAccordion === index
-                            ? "accordian_desc active"
-                            : "accordian_desc"
-                        }
-                      >
-                        <div class="left">
-                          {/* <h1 className="why_chose"> {item.title} </h1> */}
-                          <p>{item.description}</p>
-                        </div>
-                        <div class="rg_image">
-                          <img src={item.img} alt="" />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
+        <div className="why-choose-cards__container cont">
+          <h1  data-aos="fade-up">
+            Why Choose <span className="strongg">Denza Dental Care</span>
+          </h1>
+          <div className="why-choose-cards__grid">
+            {whychooseaccordianContent.map((item, index) => (
+              <article
+                className="why-choose-cards__card"
+                key={item.title}
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
+              >
+                <img src={item.img} alt="" aria-hidden="true" />
+                <div className="why-choose-cards__overlay" aria-hidden="true" />
+                <div className="why-choose-cards__content">
+                  <h2>{item.title.trim()}</h2>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
 
       {/* before after gallery */}
       <div
@@ -761,7 +751,9 @@ const Home = () => {
         <div class="cont before_after_gallery_cont">
           <div className="results-section">
             <div className="header">
-              <h1>Real People <span className="strongg">Real Results</span></h1>
+              <h1>
+                Real People <span className="strongg">Real Results</span>
+              </h1>
               <div className="nav-buttons">
                 <button className="prev">←</button>
                 <button className="next">→</button>
@@ -874,7 +866,9 @@ const Home = () => {
         data-aos-delay="200"
       >
         <div className="why_choose_cont cont">
-          <h1>Frequently Asked <span className="strongg">Questions</span></h1>
+          <h1>
+            Frequently Asked <span className="strongg">Questions</span>
+          </h1>
           <div className="wc_left_right">
             <div className="wc_left">
               <div className="accordian">
@@ -885,28 +879,62 @@ const Home = () => {
                       onClick={() => setLeftAccordion(index)}
                     >
                       <h1> {item.title} </h1>
-                      <div class="count"> {index + 1} </div>
+                      <div class="count" aria-hidden="true">
+                        {leftAccordion === index ? "−" : "+"}
+                      </div>
                     </div>
-                    {leftAccordion === index && (
-                      <div
-                        class={
-                          leftAccordion === index
-                            ? "accordian_desc active"
-                            : "accordian_desc"
-                        }
-                      >
-                        <div class="left">
-                          <p>{item.description}</p>
-                        </div>
-                        {/* <div class="rg_image">
+                    <div
+                      class={
+                        leftAccordion === index
+                          ? "accordian_desc active"
+                          : "accordian_desc"
+                      }
+                    >
+                      <div class="left">
+                        <p>{item.description}</p>
+                      </div>
+                      {/* <div class="rg_image">
                           <img src={img4} alt="" />
                         </div> */}
-                      </div>
-                    )}
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* blog and news */}
+
+      <div
+        className="blog_parent parent"
+        data-aos="fade-up"
+        data-aos-delay="300"
+      >
+        <div className="overlay bg-img-cover"></div>
+        <div className="blog_cont cont">
+          <div className="top_bar">
+            <h1>The Latest from <span className="strongg">Our Blog</span></h1>
+            <Button text="Read More" path="/blogs" />
+          </div>
+
+          <div className="blog_cards">
+            {blogs.map((blog) => (
+              <div className="card" key={blog.id}>
+                <div
+                  className="image bg-img-cover"
+                  style={{ backgroundImage: `url(${blog.image})` }}
+                >
+                  <p className="date">{blog.date}</p>
+                </div>
+                <h1 className="blog_heading">{blog.title}</h1>
+                <p>{blog.excerpt}</p>
+                <Link to={`/blog-details/${blog.id}`} className="arrow">
+                  <IoArrowForwardOutline />
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       </div>

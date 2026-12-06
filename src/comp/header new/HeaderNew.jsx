@@ -15,141 +15,48 @@ const HeaderNew = () => {
 
   const navItems = [
     {
-      id: "dental",
-      label: "DENTAL SERVICES",
-      children: [
-        {
-          label: "GENERAL DENTAL SERVICES",
-          to: "/general-dental-services",
-          children: [
-            { label: "DENTAL CHECK-UPS  ", to: "/dental-check-ups" },
-            { label: "DENTAL X-RAY   ", to: "/dental-x-ray" },
-            { label: "TEETH CLEANING    ", to: "/teeth-cleaning" },
-            { label: "ROOT CANAL TREATMENT     ", to: "/root-canal-treatment" },
-            {
-              label: "ROOT CANAL RE-TREATMENT      ",
-              to: "/root-canal-retreatment ",
-            },
-            { label: "TOOTH EXTRACTION", to: "/tooth-extraction " },
-            {
-              label: " WISDOM TOOTH EXTRACTION",
-              to: "/wisdom-tooth-extraction",
-            },
-            { label: "MINOR ORAL SURGERIES ", to: "/minor-oral-surgeries" },
-          ],
-        },
-        {
-          label: "RESTORATIVE DENTISTRY",
-          to: "/restorative-dentistry",
-          children: [
-            {
-              label: "TOOTH COLORED FILLINGS  ",
-              to: "/tooth-colored-filling",
-            },
-            {
-              label: "DENTAL CROWNS",
-              to: "/dental-crowns",
-              // 3rd level nav — now rendered correctly by the recursive renderer below
-              children: [{ label: "ZIRCONIA CROWNS", to: "/zirconia-crowns" }],
-            },
-            { label: " CROWNS AND BRIDGES ", to: "/crowns-bridges" },
-            { label: " INLAYS AND ONLAYS ", to: "/inlays-onlays" },
-          ],
-        },
-        {
-          label: "COSMETIC DENTISTRY",
-          to: "/cosmetic-dentistry",
-          children: [
-            {
-              label: "SMILE ANALYSIS AND CONSULTATION ",
-              to: "/smile-analysis-consultation",
-            },
-            { label: " SMILE DESIGNING", to: "/smile-designing" },
-            {
-              label: " TEETH WHITENING TREATMENT",
-              to: "/teeth-whitening-treatment",
-            },
-            {
-              label: " PORCELAIN VENEERS TREATMENT ",
-              to: "/porcelain-veneers-treatment",
-            },
-            { label: "TOOTH RESHAPING", to: "/tooth-reshaping" },
-            { label: "  COMPOSITE VENEERS ", to: "/composite-veneers" },
-            { label: "COMPOSITE BONDING  ", to: "/composite-bonding" },
-            { label: "GUM CONTOURING ", to: "/gum-countouring" },
-            { label: " GUM DEPIGMENTATION  ", to: "/gum-depizmentation" },
-          ],
-        },
-        {
-          label: "ORTHODONTIC TREATMENTS",
-          to: "/orthodontic-treatments",
-          children: [
-            { label: "CLEAR ALIGNERS  ", to: "/clear-aligners" },
-            { label: "CERAMIC BRACES  ", to: "/ceramic-braces" },
-            { label: "METAL BRACES ", to: "/metal-braces" },
-            { label: "LINGUAL BRACES ", to: "/lingual-braces" },
-          ],
-        },
-        {
-          label: "DENTAL IMPLANTS TREATMENT",
-          to: "/dental-implants-treatment",
-          children: [
-            {
-              label: "ALL-ON-4 AND ALL-ON-6 DENTAL IMPLANTS  ",
-              to: "/all-on-four-and-all-on-six-dental-implants",
-            },
-            {
-              label: " IMPLANT SUPPORTED OVERDENTURE ",
-              to: "/implant-supported-overdenture",
-            },
-          ],
-        },
-        {
-          label: "FULL MOUTH REHABILITATION",
-          to: "/full-mouth-rehabilitation",
-        },
-        { label: "DENTURE TREATMENT", to: "/denture-treatment" },
-        { label: "KIDS DENTISTRY", to: "/pediatric-dentistry" },
-        { label: " DENTAL LASERS", to: "/dental-lasers-services" },
-      ],
+      id: "services",
+      label: "SERVICES",
+      to: "/services",
     },
     {
-      id: "technology",
+      // id: "technology",
+      to: "/technologies",
       label: "TECHNOLOGY",
-      children: [
-        {
-          label: "TECHNOLOGY OVERVIEW",
-          to: "/technologies",
-        },
-        {
-          label: "CBCT 3D IMAGING",
-          to: "/cbct-3d-machine",
-        },
-        {
-          label: "3D Intra Oral Scanning",
-          to: "/intra-oral-scanning",
-        },
-        {
-          label: "Dental Lasers",
-          to: "/dental-lasers",
-        },
-        {
-          label: "GBT Cleaning",
-          to: "/gbt-cleaning",
-        },
-        {
-          label: "GBT Machine",
-          to: "/gbt-machine",
-        },
-        {
-          label: "Dental Loupes",
-          to: "/dental-loupes",
-        },
-        {
-          label: "Conscious Sedation (Laughing Gas)",
-          to: "/laughing-gas",
-        },
-      ],
+      // children: [
+      //   {
+      //     label: "TECHNOLOGY OVERVIEW",
+      //     to: "/technologies",
+      //   },
+      //   {
+      //     label: "CBCT 3D IMAGING",
+      //     to: "/cbct-3d-machine",
+      //   },
+      //   {
+      //     label: "3D Intra Oral Scanning",
+      //     to: "/intra-oral-scanning",
+      //   },
+      //   {
+      //     label: "Dental Lasers",
+      //     to: "/dental-lasers",
+      //   },
+      //   {
+      //     label: "GBT Cleaning",
+      //     to: "/gbt-cleaning",
+      //   },
+      //   {
+      //     label: "GBT Machine",
+      //     to: "/gbt-machine",
+      //   },
+      //   {
+      //     label: "Dental Loupes",
+      //     to: "/dental-loupes",
+      //   },
+      //   {
+      //     label: "Conscious Sedation (Laughing Gas)",
+      //     to: "/laughing-gas",
+      //   },
+      // ],
     },
     { label: "OUR WORK", to: "/our-work" },
     { label: "BLOGS", to: "/blogs" },

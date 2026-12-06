@@ -14,7 +14,7 @@ import beforeAfter1 from "../../../assets/before_after/img1.jpg";
 import beforeAfter2 from "../../../assets/before_after/img2.jpg";
 import beforeAfter3 from "../../../assets/before_after/img3.jpg";
 import apointment from "../../../assets/aapointment.webp";
-import PageTop from "../../../comp/page_top/PageTop";
+import PageTopBanner from "../../../comp/page_top/PageTopBanner";
 import { Helmet } from "react-helmet";
 import SliderImg from "../../../comp/slider_img/SliderImg";
 
@@ -246,7 +246,7 @@ Denza Dental Center in Kharadi, Pune"
           content="en_IN"
         />
       </Helmet>
-      <PageTop title="The Art of Smile Refinement Through Tooth Reshaping" />
+      <PageTopBanner title="The Art of Smile Refinement Through Tooth Reshaping" />
 
       <div className="brace_treat_parent parent">
         <div className="brace_treat_cont cont">

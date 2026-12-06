@@ -7,7 +7,7 @@ import "./DentalLasers.scss";
 import img1 from "../../../assets/general_service/img.webp";
 import gallery1 from "../../../assets/about_page/after1.webp";
 import img4 from "../../../assets/about_section/img5.webp";
-import PageTop from "../../../comp/page_top/PageTop";
+import PageTopBanner from "../../../comp/page_top/PageTopBanner";
 import SliderImg from "../../../comp/slider_img/SliderImg";
 
 const DentalLasers = () => {
@@ -51,7 +51,7 @@ const DentalLasers = () => {
     <>
 
 
-<PageTop title="The Future of Precision Dentistry With Advanced Dental Lasers     " />
+<PageTopBanner title="The Future of Precision Dentistry With Advanced Dental Lasers     " />
 
 
       <div className="parent general_dental_parent bg-img-cover">

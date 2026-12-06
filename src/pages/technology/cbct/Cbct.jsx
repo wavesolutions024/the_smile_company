@@ -7,7 +7,7 @@ import "./Cbct.scss";
 import img1 from "../../../assets/general_service/img.webp";
 import gallery1 from "../../../assets/about_page/after1.webp";
 import img4 from "../../../assets/about_section/img5.webp";
-import PageTop from "../../../comp/page_top/PageTop";
+import PageTopBanner from "../../../comp/page_top/PageTopBanner";
 import { Helmet } from "react-helmet";
 import slide_img1 from "../../../assets/home/slider_img/slider_img1.jpg";
 import slide_img2 from "../../../assets/home/slider_img/slider_img2.jpeg";
@@ -158,7 +158,7 @@ Dental Center in Kharadi, Pune"
         />
         <meta property="og:locale" content="en_IN" />
       </Helmet>
-      <PageTop title="Advanced CBCT & 3D Dental Imaging at Denza Dental Center" />
+      <PageTopBanner title="Advanced CBCT & 3D Dental Imaging at Denza Dental Center" />
 
       <div className="parent second_parent">
         <div className="cont second_cont">

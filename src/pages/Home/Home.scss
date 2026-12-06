@@ -47,15 +47,15 @@
         align-items: center;
 
         .image {
-          width: 60%;
-          aspect-ratio: 0.8;
-          border-radius: 50% 50% 25px 25px;
+          width: 80%;
+          aspect-ratio: 2/1.8;
+          border-radius: 25px;
           position: relative;
 
           img {
             width: 100%;
             height: 100%;
-            border-radius: 50% 50% 25px 25px;
+            border-radius: 25px;
             object-fit: cover;
           }
 
@@ -215,9 +215,20 @@
 
 .feature_cards_parent {
   width: 100%;
-  height: auto;
+  height: 100%;
   padding: 80px 0px;
-  background: var(--background);
+  position: relative;
+
+  .features_overlay {
+    background: url("../../assets/home/bgg.png");
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    opacity: 0.3;
+  }
 
   .feature_cards_cont {
     display: flex;
@@ -233,7 +244,7 @@
       gap: calc(var(--unit) / 2);
 
       h1 {
-        font-size: 48px;
+        font-size: 50px;
         font-weight: 900;
         color: var(--accent);
       }
@@ -306,7 +317,6 @@
         padding: 20px;
 
         .icon {
-          
           font-size: 26px;
         }
 
@@ -357,6 +367,118 @@
   }
 }
 
+.why-choose-cards {
+  padding: 80px 0;
+  background: var(--white);
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+
+    > h1 {
+      color: var(--accent);
+      font-size: 50px;
+      font-weight: 900;
+      text-align: center;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  &__card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: 320px;
+    align-items: flex-end;
+    overflow: hidden;
+    border-radius: var(--unit);
+    background: var(--accent);
+
+    > img {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    &:hover > img {
+      transform: scale(1.04);
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(#492724e4, #492724e4);
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 28px;
+    color: var(--white);
+
+    h2 {
+      margin-bottom: 12px;
+      color: var(--white) !important;
+      font-size: clamp(20px, 2vw, 26px);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.719);
+      font-size: 15px;
+      line-height: 1.6;
+      letter-spacing: 0.2px;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .why-choose-cards {
+    padding: 64px 0;
+
+    &__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .why-choose-cards {
+    padding: 48px 0;
+
+    &__container {
+      gap: 26px;
+    }
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    &__card {
+      min-height: 290px;
+    }
+
+    &__content {
+      padding: 22px;
+    }
+  }
+}
+
 .why_choose_parent {
   width: 100%;
   height: auto;
@@ -370,8 +492,8 @@
     gap: calc(var(--unit) * 2);
 
     h1 {
-      font-size: 40px;
-      font-weight: 800;
+      font-size: 50px;
+      font-weight: 900;
       color: var(--accent);
     }
 
@@ -428,26 +550,30 @@
             }
 
             .accordian_desc {
-              padding: 20px;
-              border: 1px solid var(--accent2);
+              max-height: 0;
+              overflow: hidden;
+              padding: 0 20px;
+              border: 0 solid var(--accent2);
               display: flex;
               justify-content: space-between;
               align-items: center;
               gap: var(--unit);
               border-radius: var(--unit);
+              opacity: 0;
+              transform: translateY(20px);
+              transition:
+                max-height 0.5s ease,
+                padding 0.5s ease,
+                border-width 0.5s ease,
+                opacity 0.35s ease,
+                transform 0.5s ease;
 
               &.active {
-                animation: wipingdesc 0.5s forwards linear;
-
-                @keyframes wipingdesc {
-                  0% {
-                    transform: translateY(40px);
-                  }
-
-                  100% {
-                    transform: translateY(0px);
-                  }
-                }
+                max-height: 500px;
+                padding: 20px;
+                border-width: 1px;
+                opacity: 1;
+                transform: translateY(0);
               }
 
               .left {
@@ -567,8 +693,8 @@
       align-items: center;
 
       h1 {
-        font-size: 40px;
-        font-weight: 800;
+        font-size: 50px !important;
+        font-weight: 900;
         color: #ad645e;
       }
     }
@@ -1231,7 +1357,7 @@
 // meet our doctors
 
 .top_dentists {
-  background: var(--background);
+  background: var(--white);
   padding: 80px 0;
   overflow: hidden;
 
@@ -1328,7 +1454,7 @@
 
   .dentists_content {
     h2 {
-      font-size: 56px;
+      font-size: 50px;
     }
 
     p {

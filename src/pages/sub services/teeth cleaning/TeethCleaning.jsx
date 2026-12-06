@@ -9,7 +9,7 @@ import "aos/dist/aos.css";
 import img1 from "../../../assets/general_service/img.webp";
 import gallery1 from "../../../assets/about_page/after1.webp";
 import apointment from "../../../assets/aapointment.webp";
-import PageTop from "../../../comp/page_top/PageTop";
+import PageTopBanner from "../../../comp/page_top/PageTopBanner";
 import SliderImg from "../../../comp/slider_img/SliderImg";
 
 const whyChooseData = [
@@ -82,7 +82,7 @@ const TeethCleaning = () => {
 
   return (
     <>
-      <PageTop title="Professional Dental Cleaning for Lasting Oral Health" />
+      <PageTopBanner title="Professional Dental Cleaning for Lasting Oral Health" />
 
       <div className="second_section">
         <div className="second_section_container">

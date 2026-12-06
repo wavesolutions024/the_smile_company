@@ -6,7 +6,7 @@ import "swiper/css/navigation";
 import "./DentalLasers.scss";
 import img1 from "../../../assets/general_service/img.webp";
 import gallery1 from "../../../assets/about_page/after1.webp";
-import PageTop from "../../../comp/page_top/PageTop";
+import PageTopBanner from "../../../comp/page_top/PageTopBanner";
 import { Helmet } from "react-helmet";
 import SliderImg from "../../../comp/slider_img/SliderImg";
 
@@ -144,7 +144,7 @@ Dental Center in Kharadi, Pune"
           content="en_IN"
         />
       </Helmet>
-      <PageTop title="Precision Meets Comfort With Advanced Dental Lasers  " />
+      <PageTopBanner title="Precision Meets Comfort With Advanced Dental Lasers  " />
 
       <div className="parent second_parent">
         <div className="cont second_cont">

@@ -7,6 +7,7 @@ import gbtCleaningImage from "../../assets/hero_section/clinic_img3.jpg";
 import gbtMachineImage from "../../assets/technology/teeth.webp";
 import loupesImage from "../../assets/home/slider_img/slider_img1.jpg";
 import sedationImage from "../../assets/home/apointment_img.png";
+import PageTopBanner from "../../comp/page_top/PageTopBanner";
 
 const technologies = [
   {
@@ -68,34 +69,38 @@ const technologies = [
 ];
 
 const Technologies = () => (
-  <main className="technologies_page">
-    <div className="technologies_list">
-      {technologies.map((technology, index) => (
-        <article className="technology_card" key={technology.path}>
-          <div className="technology_card_image">
-            <img
-              src={technology.image}
-              alt={technology.alt}
-              loading={index === 0 ? "eager" : "lazy"}
-            />
-            <span className="technology_card_number">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-          </div>
-          <div className="technology_card_content">
-            <span className="technology_card_kicker">Dental Technology</span>
-            <h1>{technology.title}</h1>
-            <span className="technology_card_divider" aria-hidden="true" />
-            <p>{technology.description}</p>
-            <Link to={technology.path} className="technology_card_link">
-              Explore Technology
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </article>
-      ))}
-    </div>
-  </main>
+  <>
+    <PageTopBanner title="Dental Technologies" breadcrumbTitle="Technology" />
+
+    <main className="technologies_page">
+      <div className="technologies_list">
+        {technologies.map((technology, index) => (
+          <article className="technology_card" key={technology.path}>
+            <div className="technology_card_image">
+              <img
+                src={technology.image}
+                alt={technology.alt}
+                loading={index === 0 ? "eager" : "lazy"}
+              />
+              <span className="technology_card_number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </div>
+            <div className="technology_card_content">
+              <span className="technology_card_kicker">Dental Technology</span>
+              <h1>{technology.title}</h1>
+              <span className="technology_card_divider" aria-hidden="true" />
+              <p>{technology.description}</p>
+              <Link to={technology.path} className="technology_card_link">
+                Explore Technology
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </article>
+        ))}
+      </div>
+    </main>
+  </>
 );
 
 export default Technologies;

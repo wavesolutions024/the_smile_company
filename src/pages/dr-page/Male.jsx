@@ -1,7 +1,7 @@
 import React from "react";
 import "../dr-page/Male.scss";
 import dr_img from "../../assets/about_page/woman_dr.jpg";
-import PageTop from "../../comp/page_top/PageTop";
+import PageTopBanner from "../../comp/page_top/PageTopBanner";
 import certificate1 from "../../assets/354.jpg";
 
 const Male = () => {
@@ -16,7 +16,7 @@ const Male = () => {
 
   return (
     <>
-      <PageTop title="Dr. Page" />
+      <PageTopBanner title="Our Doctors" breadcrumbTitle="Our Doctors" />
       <div className="male_dr_parent parent">
         <div className="cont male_dr_cont">
           <div className="left_dr">

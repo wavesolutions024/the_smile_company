@@ -1,7 +1,6 @@
 import React from 'react'
 import "../dr-page/Female.scss";
 import dr_img from "../../assets/about_page/woman_dr.jpg";
-import PageTop from "../../comp/page_top/PageTop";
 import certificate1 from "../../assets/354.jpg";
 
 const Female = () => {

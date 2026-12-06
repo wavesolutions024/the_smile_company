@@ -1,0 +1,146 @@
+.page-top-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 500px;
+  overflow: hidden;
+  background-color: var(--accent);
+
+  &__background {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__overlay {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(#492724e4, #492724e4);
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 48px 20px;
+  }
+
+  &__breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 34px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 16px;
+
+    a,
+    span {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a {
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: var(--background);
+      }
+    }
+
+    span[aria-hidden="true"] {
+      color: var(--background);
+      font-size: 24px;
+      line-height: 0.7;
+    }
+  }
+
+  &__title {
+    max-width: 1000px;
+    color: var(--white);
+    font-size: clamp(42px, 5vw, 72px);
+    font-weight: 700;
+    line-height: 1.08;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    animation: page-title-enter 0.7s ease-out both;
+  }
+
+  &__subtitle {
+    margin: 34px 0 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  &__ornaments {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes page-title-enter {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .page-top-banner {
+    min-height: 420px;
+
+    &__content {
+      padding: 48px 24px;
+    }
+
+    &__breadcrumb {
+      gap: 10px;
+      margin-bottom: 26px;
+      font-size: 14px;
+    }
+
+    &__title {
+      font-size: clamp(34px, 9vw, 52px);
+    }
+
+    &__subtitle {
+      margin-top: 24px;
+      font-size: 16px;
+    }
+
+    &__dot {
+      top: 40px;
+      left: 20px;
+    }
+
+    &__ring {
+      top: 58px;
+      left: 48px;
+      width: 44px;
+      height: 44px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-top-banner__title {
+    animation: none;
+  }
+}

@@ -6,7 +6,7 @@ import "swiper/css/navigation";
 import "./GbtCleaning.scss";
 import gallery1 from "../../../assets/about_page/after1.webp";
 import img4 from "../../../assets/about_section/img5.webp";
-import PageTop from "../../../comp/page_top/PageTop";
+import PageTopBanner from "../../../comp/page_top/PageTopBanner";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import SliderImg from "../../../comp/slider_img/SliderImg";
@@ -199,7 +199,7 @@ Dental Center in Kharadi, Pune"
           content="en_IN"
         />
       </Helmet>
-      <PageTop title="Redefining Dental Cleaning With Guided Biofilm Therapy  " />
+      <PageTopBanner title="Redefining Dental Cleaning With Guided Biofilm Therapy  " />
 
       <div className="parent second_parent_gbt">
         <div className="cont second_cont_gbt">

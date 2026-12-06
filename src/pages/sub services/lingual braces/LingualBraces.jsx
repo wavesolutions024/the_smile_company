@@ -9,7 +9,7 @@ import "aos/dist/aos.css";
 import img1 from "../../../assets/general_service/img.webp";
 import gallery1 from "../../../assets/about_page/after1.webp";
 import apointment from "../../../assets/aapointment.webp";
-import PageTop from "../../../comp/page_top/PageTop";
+import PageTopBanner from "../../../comp/page_top/PageTopBanner";
 import { Helmet } from "react-helmet";
 import SliderImg from "../../../comp/slider_img/SliderImg";
 
@@ -216,7 +216,7 @@ Dental Center in Kharadi, Pune"
           content="en_IN"
         />
       </Helmet>
-      <PageTop title="A More Discreet Way to Straighten Your Smile With Lingual Braces" />
+      <PageTopBanner title="A More Discreet Way to Straighten Your Smile With Lingual Braces" />
 
       <div className="brace_treat_parent parent">
         <div className="brace_treat_cont cont">
