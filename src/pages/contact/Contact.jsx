@@ -1,45 +1,90 @@
-import React, { useState } from "react";
-import { FiClock, FiMail, FiPhone } from "react-icons/fi";
+import React, { useRef, useState } from "react";
+import {
+  FiArrowLeft,
+  FiArrowRight,
+  FiClock,
+  FiMail,
+  FiMapPin,
+  FiPhone,
+} from "react-icons/fi";
 import "./Contact.scss";
-import Button from "../../comp/button/Button";
 import { Helmet } from "react-helmet";
-import teeth from "../../assets/header/tooth.png";
 import img4 from "../../assets/about_section/img5.webp";
+import PageTopBanner from "../../comp/page_top/PageTopBanner";
+
+const bookingServices = [
+  "Dental Implants",
+  "Smile Designing",
+  "Root Canal Treatment",
+  "Braces & Aligners",
+  "Veneers & Laminates",
+  "Full Mouth Rehabilitation",
+  "Kids Dentistry",
+  "Digital X-rays & Scans",
+  "Scaling & Polishing",
+  "Teeth Whitening",
+];
+
+const bookingSteps = ["Service", "Details", "Schedule"];
 
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [leftAccordion, setLeftAccordion] = useState(0);
+  const [activeStep, setActiveStep] = useState(0);
+  const [selectedService, setSelectedService] = useState("");
+  const [stepError, setStepError] = useState("");
+  const formRef = useRef(null);
+  const today = new Date();
+  const minimumDate = `${today.getFullYear()}-${String(
+    today.getMonth() + 1,
+  ).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+
+  function continueBooking() {
+    if (activeStep === 0 && !selectedService) {
+      setStepError("Please choose a service to continue.");
+      return;
+    }
+
+    if (activeStep === 1) {
+      const currentStep = formRef.current?.querySelector(
+        '[data-booking-step="1"]',
+      );
+      const invalidField = currentStep?.querySelector(":invalid");
+
+      if (invalidField) {
+        invalidField.reportValidity();
+        return;
+      }
+    }
+
+    setStepError("");
+    setActiveStep((step) => Math.min(step + 1, bookingSteps.length - 1));
+  }
 
   function Submit(e) {
     e.preventDefault();
-
-    setIsSubmitting(true); // Set submitting state to true
-
-    const formEle = document.querySelector("form");
-    const formDatab = new FormData(formEle);
-    const getDate = new Date();
-
-    const date = getDate.toDateString();
-
-    formDatab.append("Date", date);
-    formDatab.append("type", "Contact");
+    const formElement = e.currentTarget;
+    const formData = new FormData(formElement);
+    formData.append("Date", new Date().toDateString());
+    formData.append("type", "Contact");
+    setIsSubmitting(true);
 
     fetch(
       "https://script.google.com/macros/s/AKfycbyR-drlnKnz_7saPjdbKKL430xYpDcrTohd_jKzUjtoiUE8wWywUG4a-dQrqgEbvSDL/exec",
-      {
-        method: "POST",
-        body: formDatab,
-      },
+      { method: "POST", body: formData },
     )
-      .then((res) => res.text())
-      .then((data) => {
-        setIsSubmitting(false); // Reset submitting state
+      .then((response) => response.text())
+      .then(() => {
+        setIsSubmitting(false);
         alert("Form submitted successfully!");
-        formEle.reset(); // Reset the form
+        formElement.reset();
+        setActiveStep(0);
+        setSelectedService("");
+        setStepError("");
       })
       .catch((error) => {
         console.error("Error:", error);
-        setIsSubmitting(false); // Reset submitting state even on error
+        setIsSubmitting(false);
         alert("Something went wrong. Please try again.");
       });
   }
@@ -151,7 +196,7 @@ const Contact = () => {
 
         <meta property="og:locale" content="en_IN" />
       </Helmet>
-      <div className="parent dental_tourish_parent">
+      {/* <div className="parent dental_tourish_parent">
         <div className="overlay"></div>
 
         <div className="cont dental_tourish_cont">
@@ -163,128 +208,282 @@ const Contact = () => {
             </p>
           </div>
         </div>
-      </div>
+      </div> */}
 
-      <div className="contact_page_parent parent">
-        <div className="contact_page_cont cont">
-          <div className="contact_left">
-            <div className="title_block">
-              <h1>Contact Information</h1>
-              <p>
-                Book Your Appointment with the Best Dental Clinic in Kharadi,
-                Pune — trusted by patients for smile makeovers, dental implants,
-                and complete family dental care.{" "}
-              </p>
-              <p>
-                {/* Book your consultation at Denza Dental for advanced,
-                personalized dental treatments.  */}
-                From smile makeovers to full mouth rehabilitation, our
-                specialists provide complete care tailored to your needs.
-              </p>
-            </div>
+      <PageTopBanner
+        title="Contact Denza Dental Center"
+        breadcrumbTitle="Contact"
+        subtitle="Contact our team for appointments, treatment questions, and directions to our Kharadi clinic."
+      />
 
-            <div className="info_cards">
-              <div className="card card--white card--big">
-                <div className="card_icon card_icon--pink">
-                  <FiClock />
-                </div>
-                <div className="card_content">
-                  <h4>Timing</h4>
-                  <p>9:00 AM - 9:00 PM (All Days)</p>
-                </div>
-              </div>
+      <section className="contact-page">
+        <div className="contact-page__layout">
+          <div className="contact-page__information">
+            <h2 className="contact-page__heading">Get in Touch</h2>
+            <p className="contact-page__intro">
+              Our team is here to help with appointments, treatment questions,
+              and everything in between.
+            </p>
 
-              <div className="card card--white card--big">
-                <div className="card_icon card_icon--purple">
+            <div className="contact-page__details">
+              <a
+                className="contact-info-card"
+                href="https://maps.google.com/?q=Denza+Dental+Center+Office+No+111+Zen+Square+Kharadi+Pune+411014"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="contact-info-card__icon" aria-hidden="true">
+                  <FiMapPin />
+                </span>
+                <span className="contact-info-card__copy">
+                  <span className="contact-info-card__label">Visit</span>
+                  <span>
+                    Denza Dental Center, Office No. 111, First Floor, Zen
+                    Square, Opp. Marvel Enigma, Kharadi, Pune - 411014
+                  </span>
+                </span>
+              </a>
+
+              <a className="contact-info-card" href="tel:+917028131132">
+                <span className="contact-info-card__icon" aria-hidden="true">
+                  <FiPhone />
+                </span>
+                <span className="contact-info-card__copy">
+                  <span className="contact-info-card__label">Call</span>
+                  <span>+91 7028 131 132</span>
+                </span>
+              </a>
+
+              <a
+                className="contact-info-card"
+                href="mailto:denzadentalcenter@gmail.com"
+              >
+                <span className="contact-info-card__icon" aria-hidden="true">
                   <FiMail />
-                </div>
-                <div className="card_content">
-                  <h4>Office Address:</h4>
-                  <p>
-                    Denza Dental Center, Office no 111, First floor, Zen Square,
-                    Opp Marvel Enigma, Kharadi, Pune- 411014{" "}
-                  </p>
-                </div>
-              </div>
-            </div>
+                </span>
+                <span className="contact-info-card__copy">
+                  <span className="contact-info-card__label">Email</span>
+                  <span>denzadentalcenter@gmail.com</span>
+                </span>
+              </a>
 
-            <div className="phone_call">
-              <div className="phone_icon">
-                <FiPhone />
+              <div className="contact-info-card">
+                <span className="contact-info-card__icon" aria-hidden="true">
+                  <FiClock />
+                </span>
+                <span className="contact-info-card__copy">
+                  <span className="contact-info-card__label">Hours</span>
+                  <span>All days · 9:00 AM – 9:00 PM</span>
+                </span>
               </div>
-              <strong>+91 7028 131 132</strong>
             </div>
           </div>
 
-          <div className="contact_right">
-            <div className="ask_card">
-              <h2>Ask a Question</h2>
-              <p>
-                If you have any questions, you can contact us. Please, fill out
-                the form below.
-              </p>
+          <div className="contact-page__booking">
+            <h2 className="contact-page__heading">Book Your Visit</h2>
 
-              <form className="contact_form" onSubmit={Submit}>
-                <div className="row_two">
-                  <input
-                    type="text"
-                    name="FName"
-                    placeholder="First Name"
-                    required
-                  />
-                  <input
-                    type="text"
-                    name="LName"
-                    placeholder="Last Name"
-                    required
-                  />
+            <form ref={formRef} className="booking-card" onSubmit={Submit}>
+              <ol className="booking-progress" aria-label="Booking steps">
+                {bookingSteps.map((step, index) => (
+                  <li
+                    className={`booking-progress__step${
+                      activeStep === index ? " is-active" : ""
+                    }${activeStep > index ? " is-complete" : ""}`}
+                    key={step}
+                    aria-current={activeStep === index ? "step" : undefined}
+                  >
+                    <span className="booking-progress__number">
+                      {index + 1}
+                    </span>
+                    <span className="booking-progress__label">{step}</span>
+                  </li>
+                ))}
+              </ol>
+
+              <input type="hidden" name="Service" value={selectedService} />
+
+              <div
+                className="booking-step"
+                data-booking-step="0"
+                hidden={activeStep !== 0}
+              >
+                <h3 className="booking-step__title">What can we help with?</h3>
+                <div className="booking-services">
+                  {bookingServices.map((service) => (
+                    <button
+                      aria-pressed={selectedService === service}
+                      className={`booking-service${
+                        selectedService === service ? " is-selected" : ""
+                      }`}
+                      key={service}
+                      onClick={() => {
+                        setSelectedService(service);
+                        setStepError("");
+                      }}
+                      type="button"
+                    >
+                      {service}
+                    </button>
+                  ))}
                 </div>
+              </div>
 
-                <div className="row_two">
-                  <input
-                    type="tel"
-                    name="Phone"
-                    placeholder="Phone Number"
-                    required
-                  />
-                  <input
-                    type="email"
-                    name="Email"
-                    placeholder="Your Email"
-                    required
-                  />
+              <div
+                className="booking-step"
+                data-booking-step="1"
+                hidden={activeStep !== 1}
+              >
+                <h3 className="booking-step__title">Your contact details</h3>
+                <div className="booking-fields">
+                  <label className="booking-field">
+                    <span>First name</span>
+                    <input
+                      autoComplete="given-name"
+                      name="FName"
+                      placeholder="First name"
+                      required={activeStep === 1}
+                      type="text"
+                    />
+                  </label>
+                  <label className="booking-field">
+                    <span>Last name</span>
+                    <input
+                      autoComplete="family-name"
+                      name="LName"
+                      placeholder="Last name"
+                      required={activeStep === 1}
+                      type="text"
+                    />
+                  </label>
+                  <label className="booking-field">
+                    <span>Phone</span>
+                    <input
+                      autoComplete="tel"
+                      name="Phone"
+                      placeholder="Phone number"
+                      required={activeStep === 1}
+                      type="tel"
+                    />
+                  </label>
+                  <label className="booking-field">
+                    <span>Email</span>
+                    <input
+                      autoComplete="email"
+                      name="Email"
+                      placeholder="Email address"
+                      required={activeStep === 1}
+                      type="email"
+                    />
+                  </label>
+                  <label className="booking-field booking-field--wide">
+                    <span>Message</span>
+                    <textarea
+                      name="Message"
+                      placeholder="Share any details you would like us to know"
+                      required={activeStep === 1}
+                      rows="3"
+                    />
+                  </label>
                 </div>
+              </div>
 
-                <textarea
-                  name="Message"
-                  placeholder="Message"
-                  rows="4"
-                  required
-                />
+              <div
+                className="booking-step"
+                data-booking-step="2"
+                hidden={activeStep !== 2}
+              >
+                <h3 className="booking-step__title">Choose a preferred time</h3>
+                <div className="booking-fields">
+                  <label className="booking-field">
+                    <span>Preferred date</span>
+                    <input
+                      min={minimumDate}
+                      name="Appointment_Date"
+                      required={activeStep === 2}
+                      type="date"
+                    />
+                  </label>
+                  <label className="booking-field">
+                    <span>Preferred time</span>
+                    <select
+                      defaultValue=""
+                      name="Preferred_Time"
+                      required={activeStep === 2}
+                    >
+                      <option disabled value="">
+                        Select a time
+                      </option>
+                      <option value="Morning (9 AM - 12 PM)">
+                        Morning (9 AM - 12 PM)
+                      </option>
+                      <option value="Afternoon (12 PM - 4 PM)">
+                        Afternoon (12 PM - 4 PM)
+                      </option>
+                      <option value="Evening (4 PM - 9 PM)">
+                        Evening (4 PM - 9 PM)
+                      </option>
+                    </select>
+                  </label>
+                </div>
+                <p className="booking-note">
+                  Your preferred time is a request. Our team will contact you to
+                  confirm availability.
+                </p>
+              </div>
 
-                <div className="form_footer">
+              {stepError && (
+                <p className="booking-error" role="alert">
+                  {stepError}
+                </p>
+              )}
+
+              <div className="booking-actions">
+                <button
+                  className="booking-button booking-button--back"
+                  disabled={activeStep === 0 || isSubmitting}
+                  onClick={() => {
+                    setStepError("");
+                    setActiveStep((step) => Math.max(step - 1, 0));
+                  }}
+                  type="button"
+                >
+                  <FiArrowLeft aria-hidden="true" />
+                  Back
+                </button>
+
+                {activeStep < bookingSteps.length - 1 ? (
                   <button
+                    className="booking-button booking-button--primary"
+                    disabled={isSubmitting}
+                    onClick={continueBooking}
+                    type="button"
+                  >
+                    Continue
+                    <FiArrowRight aria-hidden="true" />
+                  </button>
+                ) : (
+                  <button
+                    className="booking-button booking-button--primary"
                     disabled={isSubmitting}
                     type="submit"
-                    className="btn_contact"
                   >
-                    <span>
-                      <img src={teeth} alt="" />
-                    </span>
-                    <p>{isSubmitting ? "Submitting..." : "Submit Now"}</p>
+                    {isSubmitting ? "Submitting..." : "Request Visit"}
+                    <FiArrowRight aria-hidden="true" />
                   </button>
-                </div>
-              </form>
-            </div>
+                )}
+              </div>
+            </form>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* faq */}
 
       <div class="why_choose_parent bg-img-cover parent">
         <div class="why_choose_cont cont">
-          <h1>Frequently Asked Questions </h1>
+          <h1>
+            Frequently Asked <span className="strongg">Questions</span>{" "}
+          </h1>
           <div className="wc_left_right">
             <div class="wc_left">
               <div class="accordian">
@@ -306,12 +505,12 @@ const Contact = () => {
                           : "accordian_desc"
                       }
                     >
-                        <div class="left">
-                          <h1> {item.title} </h1> <p>{item.description}</p>
-                        </div>
-                        <div class="rg_image">
-                          <img src={img4} alt="" />
-                        </div>
+                      <div class="left">
+                        <p>{item.description}</p>
+                      </div>
+                      <div class="rg_image">
+                        <img src={img4} alt="" />
+                      </div>
                     </div>
                   </div>
                 ))}

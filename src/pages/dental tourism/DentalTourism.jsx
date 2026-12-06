@@ -2,13 +2,10 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./DentalTourism.scss";
 import img from "../../assets/about_page/woman_dr.jpg";
-import img4 from "../../assets/about_section/img5.webp";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
 import "swiper/css";
-import "swiper/css/navigation";
 import clnic_img from "../../assets/dental_tourism_img1.jpeg";
-import Button from "../../comp/button/Button";
 import serviceHero from "../../assets/service_hero.png";
 import { Helmet } from "react-helmet";
 import slide_img1 from "../../assets/home/slider_img/slider_img1.jpg";
@@ -20,6 +17,17 @@ import slide_img6 from "../../assets/home/slider_img/slider_img6.jpeg";
 import slide_img7 from "../../assets/home/slider_img/slider_img7.jpeg";
 import slide_img8 from "../../assets/home/slider_img/slider_img8.jpeg";
 import slide_img9 from "../../assets/home/slider_img/slider_img9.jpeg";
+import PageTopBanner from "../../comp/page_top/PageTopBanner";
+import advancedTechnologyImage from "../../assets/why_choose_home/adv_tech.png";
+import globalExperienceImage from "../../assets/why_choose_home/inter_exp.jpg";
+import localExpertiseImage from "../../assets/why_choose_home/kharadi_last_point.jpg";
+import patientComfortImage from "../../assets/why_choose_home/patient_comfort.JPG";
+import hygieneImage from "../../assets/why_choose_home/safe_n_hygeine.png";
+import transparentCareImage from "../../assets/why_choose_home/transperent_n_ethical_care.jpg";
+import implantImage from "../../assets/service/service4.webp";
+import smileMakeoverImage from "../../assets/home/smile_img.webp";
+import veneersImage from "../../assets/home/img_smile.jpeg";
+import laserImage from "../../assets/service/seervice2.webp";
 
 const DentalTourism = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -29,26 +37,37 @@ const DentalTourism = () => {
       title: "Internationally Experienced Dental Specialists",
       description:
         "Our internationally trained dental specialists combine global expertise with advanced clinical techniques to deliver precise, world-class care tailored to every smile.",
+      image: globalExperienceImage,
     },
     {
       title: "Advanced Technology",
       description:
         "We use cutting-edge dental technology and modern equipment to provide accurate diagnoses, minimally invasive treatments, and faster recovery.",
+      image: advancedTechnologyImage,
     },
     {
       title: "Patient Comfort",
       description:
         "Your comfort comes first. Our gentle approach and welcoming environment ensure every visit is relaxing, pain-free, and stress-free.",
+      image: patientComfortImage,
     },
     {
       title: "Safe & Hygienic",
       description:
         "We follow strict international sterilization and infection control protocols, ensuring a clean, safe, and hygienic environment for every patient.",
+      image: hygieneImage,
     },
     {
       title: "Transparent & Ethical Care",
       description:
         "We believe great dental care starts with trust. We explain every treatment clearly, answer your questions, and recommend only what's truly best for your smile.",
+      image: transparentCareImage,
+    },
+    {
+      title: "International Patient Support",
+      description:
+        "From online consultation and treatment planning to travel guidance and follow-up, our team helps international patients plan care with confidence.",
+      image: localExpertiseImage,
     },
   ];
 
@@ -104,18 +123,18 @@ const DentalTourism = () => {
     const clinicImages = [slide_img1, slide_img2, slide_img3, slide_img4, slide_img5, slide_img6, slide_img7, slide_img8, slide_img9];
   
 
-  const [openFaq, setOpenFaq] = useState(null);
+  const [openFaq, setOpenFaq] = useState(0);
 
   const toggleFaq = (index) => {
-    setOpenFaq(openFaq === index ? null : index);
+    setOpenFaq(index);
   };
 
 
   const specialtyCards = [
-    { label: "Dental Implants", image: img4 },
-    { label: "Smile Makeover", image: img4 },
-    { label: "Veneers", image: img4 },
-    { label: "Laser Dentistry", image: img4 },
+    { label: "Dental Implants", image: implantImage },
+    { label: "Smile Makeover", image: smileMakeoverImage },
+    { label: "Veneers & Laminates", image: veneersImage },
+    { label: "Laser Dentistry", image: laserImage },
   ];
 
   function Submit(e) {
@@ -254,7 +273,7 @@ const DentalTourism = () => {
 
         <meta property="og:locale" content="en_IN" />
       </Helmet>
-
+{/* 
       <div className="parent dental_tourish_parent">
         <div className="overlay"></div>
 
@@ -270,40 +289,37 @@ const DentalTourism = () => {
             </p>
           </div>
         </div>
-      </div>
+      </div> */}
+
+      <PageTopBanner
+        title="World-Class Dental Tourism in Pune"
+        breadcrumbTitle="Dental Tourism"
+        subtitle="Specialist-led dental care in Pune, with thoughtful support for international patients."
+      />
 
       <div className="parent denatl_tourism_about">
         <div className="cont denatl_tourism_about_cont">
           <div className="left_denatl_tourism">
-            <img src={img} alt="About Us" />
+            <img
+              src={img}
+              alt="Denza Dental specialist welcoming patients in Pune"
+            />
           </div>
           <div className="right_denatl_tourism">
             <h2>
               International Standards. Indian Hospitality. Exceptional Smiles.
             </h2>
             <p>
-              Denza Dental Center is poised to become a distinguished name in
-              the evolving landscape of dental tourism. With internationally
-              trained clinicians, advanced technology, and a patient-centric
-              approach, we aspire to welcome patients from around the world
-              seeking exceptional dental care in India.{" "}
+              Denza Dental Center welcomes patients travelling to Pune for
+              specialist-led dental care. Our team helps coordinate online
+              consultations, treatment planning, travel guidance, and follow-up
+              to make each step clear before you arrive.
             </p>
-            <p>
-              By integrating high-quality, specialized dental treatments with a
-              thoughtfully curated travel experience, we aim to offer global
-              patients a seamless journey—combining clinical excellence,
-              comfort, and remarkable value. At Denza Dental Center, world-class
-              dentistry will be made accessible at a significantly lower
-              investment compared to many international markets.{" "}
-            </p>
-
-            <p>
-              This is why Denza Dental Center is fast becoming known as the Best
-              International Smile Makeover Center in Pune — combining Kharadi's
-              most experienced dental specialists with a seamless, end-to-end
-              dental tourism experience for patients travelling from
-              abroad.{" "}
-            </p>
+            <ul className="tourism-highlights">
+              <li>Consult with our team before travelling</li>
+              <li>Plan treatment with experienced specialists</li>
+              <li>Get guidance for your visit and follow-up</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -325,6 +341,7 @@ const DentalTourism = () => {
         <div className="cont form_landscape_cont">
           <div className="treatment_form_card">
             <div className="form_header_group">
+              <span className="tourism-eyebrow">Start with a conversation</span>
               <h3 className="form_heading">
                 Get Your Personalized Treatment Plan
               </h3>
@@ -354,13 +371,13 @@ const DentalTourism = () => {
                   </label>
                   <label className="field">
                     <span>Country</span>
-                    <select name="country" required>
-                      <option>Select your country</option>
-                      <option>India</option>
-                      <option>United States</option>
-                      <option>United Kingdom</option>
-                      <option>Australia</option>
-                    </select>
+                    <input
+                      autoComplete="country-name"
+                      name="country"
+                      placeholder="Enter your country"
+                      required
+                      type="text"
+                    />
                   </label>
                   <label className="field">
                     <span>Phone / WhatsApp Number</span>
@@ -388,7 +405,7 @@ const DentalTourism = () => {
                   <div>
                     <h4>Dental Information</h4>
                     <p>
-                      Choose your concern, describe it and upload any reports.
+                      Choose a concern and tell us a little more about it.
                     </p>
                   </div>
                 </div>
@@ -471,8 +488,14 @@ const DentalTourism = () => {
               </div>
 
               <div className="form_footer">
-                <button type="submit" className="form_submit">
-                  ✈️ Get My Treatment Plan &amp; Cost Estimate
+                <button
+                  type="submit"
+                  className="form_submit"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting
+                    ? "Sending your request..."
+                    : "Get My Treatment Plan & Cost Estimate"}
                 </button>
                 <p className="privacy_note">
                   Your information is secure and will not be shared.
@@ -483,21 +506,43 @@ const DentalTourism = () => {
         </div>
       </section>
 
-      <div className="third_section">
-        <div className="third_header">
-          <h2>WHY CHOOSE DENZA DENTAL </h2>
-        </div>
+      <section
+        className="tourism-why-choose"
+        aria-labelledby="tourism-why-choose-heading"
+      >
+        <div className="tourism-why-choose__container cont">
+          <div className="tourism-why-choose__header">
+            <span className="tourism-eyebrow">Why choose Denza Dental</span>
+            <h2 id="tourism-why-choose-heading">
+              Global expertise, care that feels personal
+            </h2>
+            <p>
+              From your first online consultation to follow-up after treatment,
+              our team keeps your dental journey clear, considered, and
+              comfortable.
+            </p>
+          </div>
 
-        <div className="service_cards">
-          {services.map((service, index) => (
-            <div key={index} className="service_card">
-              <p className="service_card_index">{index + 1}.</p>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-            </div>
-          ))}
+          <div className="tourism-why-choose__grid">
+            {services.map((service) => (
+              <article
+                className="tourism-why-choose__card"
+                key={service.title}
+              >
+                <img src={service.image} alt="" aria-hidden="true" />
+                <div
+                  className="tourism-why-choose__overlay"
+                  aria-hidden="true"
+                />
+                <div className="tourism-why-choose__content">
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
       <div className="parent dental_tourish_quote_parent">
         <div className="cont dental_tourish_quote_cont">
@@ -516,16 +561,16 @@ const DentalTourism = () => {
 
       <section className="steps_parent">
         <div className="cont steps_cont">
-          <h2
-            style={{
-              textAlign: "center",
-              padding: "20px 0 30px 0px",
-              fontSize: "40px",
-              fontWeight: "700",
-            }}
-          >
-            PATIENT JOURNEY
-          </h2>
+          <div className="tourism-section-heading">
+            <span className="tourism-eyebrow">
+              From first contact to follow-up
+            </span>
+            <h2>Patient Journey</h2>
+            <p>
+              We help you understand each stage before you travel, so you can
+              plan your care with confidence.
+            </p>
+          </div>
           <div className="steps_row">
             <div className="step">
               <div className="step_circle">1</div>
@@ -567,16 +612,16 @@ const DentalTourism = () => {
 
       <section className="specialty_cards_section">
         <div className="cont specialty_cards_cont">
-          <h2
-            style={{
-              textAlign: "center",
-              padding: "20px 0 30px 0px",
-              fontSize: "40px",
-              fontWeight: "700",
-            }}
-          >
-            TREATMENTS SECTION
-          </h2>
+          <div className="tourism-section-heading">
+            <span className="tourism-eyebrow">
+              Care tailored to your needs
+            </span>
+            <h2>Explore Our Treatments</h2>
+            <p>
+              From smile improvements to advanced restorative care, our
+              specialists will help you explore the right options.
+            </p>
+          </div>
           <div className="specialty_cards_grid">
             {specialtyCards.map((card, index) => (
               <div
@@ -595,14 +640,21 @@ const DentalTourism = () => {
       {/* img section */}
 
       <div className="parent clinic_img_parent">
-        <img src={clnic_img} alt="Clinic Image" className="clinic_img" />
+        <img
+          src={clnic_img}
+          alt="Modern treatment room at Denza Dental Center in Pune"
+          className="clinic_img"
+        />
       </div>
 
-      <div className="faq_section" style={{ background: "white" }}>
+      <div className="faq_section">
         <div className="faq_header">
-          <h2>Frequently Asked Questions</h2>
+          <span className="tourism-eyebrow">Good to know</span>
+          <h2>
+            Frequently Asked <span className="strongg">Questions</span>
+          </h2>
           <p>
-            Answers to the most common questions about our general dental care.
+            Answers to common questions about planning dental care in Pune.
           </p>
         </div>
 
@@ -613,13 +665,24 @@ const DentalTourism = () => {
               <div
                 key={index}
                 className={`faq_item ${isOpen ? "open" : ""}`}
-                onClick={() => toggleFaq(index)}
               >
-                <button className="faq_question" type="button">
+                <button
+                  aria-controls={`dental-tourism-faq-${index}`}
+                  aria-expanded={isOpen}
+                  className="faq_question"
+                  onClick={() => toggleFaq(index)}
+                  type="button"
+                >
                   <span>{item.question}</span>
-                  <span className="faq_toggle">{isOpen ? "▲" : "▼"}</span>
+                  <span className="faq_toggle" aria-hidden="true">
+                    {isOpen ? "−" : "+"}
+                  </span>
                 </button>
-                <div className="faq_answer">
+                <div
+                  aria-hidden={!isOpen}
+                  className="faq_answer"
+                  id={`dental-tourism-faq-${index}`}
+                >
                   <p>{item.answer}</p>
                 </div>
               </div>

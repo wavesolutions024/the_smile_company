@@ -284,7 +284,7 @@ const OurWork = () => {
 
         {/* counter */}
 
-        <div className="abt_bottom_sec">
+        {/* <div className="abt_bottom_sec">
           <div className="count_main" ref={ref}>
             {counter.map((item, index) => (
               <div className="abt_sec sec1" key={index}>
@@ -307,7 +307,7 @@ const OurWork = () => {
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
 
         {/* images real case  */}
 

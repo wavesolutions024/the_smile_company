@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import PageTopBanner from "../../comp/page_top/PageTopBanner";
 import beforeImg from "../../assets/about_page/before1.webp";
 import afterImg from "../../assets/about_page/after1.webp";
@@ -24,6 +24,8 @@ import "swiper/css/navigation";
 import img from "../../assets/about_page/woman_dr.jpg";
 import male_dr from "../../assets/about_page/dr_image_man (2).jpg";
 import { Helmet } from "react-helmet";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 const About = () => {
   const containerRef = useRef(null);
@@ -41,6 +43,16 @@ const About = () => {
   };
 
   const [leftAccordion, setLeftAccordion] = useState(0);
+
+  useEffect(() => {
+    AOS.init({
+      duration: 1000,
+      once: false,
+      mirror: true,
+      offset: 120,
+    });
+    AOS.refresh();
+  }, []);
 
   const accordianContent = [
     {
@@ -196,13 +208,13 @@ const About = () => {
 
       <div className="parent about_dr_parent">
         <div className="cont about_dr_cont">
-          <div className="right-section">
+          <div className="right-section" data-aos="fade-up" data-aos-delay="100">
             <div className="image-frame">
               <img src={afterImg} alt="Dr. Nashid" className="doctor-img" />
             </div>
           </div>
 
-          <div className="left-section">
+          <div className="left-section" data-aos="fade-up" data-aos-delay="200">
             <h1>About Denza Dental</h1>
             <p>
               <b style={{ color: "var(--accent)" }}>Denza Dental</b> is a
@@ -242,6 +254,7 @@ const About = () => {
 
       <div className="parent doctors_parents">
         <h1
+          data-aos="fade-up"
           style={{
             textAlign: "center",
             marginBottom: "50px",
@@ -254,7 +267,11 @@ const About = () => {
         </h1>
 
         <div className="cont doctors_cont">
-          <div className="left_doctors_parents bg-img-cover">
+          <div
+            className="left_doctors_parents bg-img-cover"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
             {/* <div src={male_dr} alt="Dr. Hemant Suresh Thodsare" /> */}
             <p className="doctor_name_title_img">
               "
@@ -266,7 +283,11 @@ const About = () => {
               as a Best Dental Implant Center in Kharadi."
             </p>
           </div>
-          <div className="right_doctors_parents">
+          <div
+            className="right_doctors_parents"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
             <h2
               style={{
                 color: "var(--accent)",
@@ -319,7 +340,7 @@ const About = () => {
         {/* trust strip */}
         <div className="trust_strip_parent parent">
           <div className="trust_strip_cont cont">
-            <div className="trust_strip_item">
+            <div className="trust_strip_item" data-aos="fade-up" data-aos-delay="100">
               <div className="trust_icon">
                 <FaClock />
               </div>
@@ -328,7 +349,7 @@ const About = () => {
               </div>
             </div>
 
-            <div className="trust_strip_item">
+            <div className="trust_strip_item" data-aos="fade-up" data-aos-delay="200">
               <div className="trust_icon">
                 <FaUserGraduate />
               </div>
@@ -337,7 +358,7 @@ const About = () => {
               </div>
             </div>
 
-            <div className="trust_strip_item">
+            <div className="trust_strip_item" data-aos="fade-up" data-aos-delay="300">
               <div className="trust_icon">
                 <FaGlobe />
               </div>
@@ -346,7 +367,7 @@ const About = () => {
               </div>
             </div>
 
-            <div className="trust_strip_item">
+            <div className="trust_strip_item" data-aos="fade-up" data-aos-delay="400">
               <div className="trust_icon">
                 <FaLaptopMedical />
               </div>
@@ -360,7 +381,11 @@ const About = () => {
 
       <div className="parent  doctors_parents_lady">
         <div className="cont doctors_cont_lady">
-          <div className="right_doctors_parents">
+          <div
+            className="right_doctors_parents"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
             <h2>Dr. Devika Kalaskar - Thodsare</h2>
             <span className="doctor_name_title">
               Co-founder | Endodontist & Esthetic Dentist
@@ -405,7 +430,11 @@ const About = () => {
             </ul>
           </div>
 
-          <div className="left_doctors_parents bg-img-cover">
+          <div
+            className="left_doctors_parents bg-img-cover"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
             <p className="doctor_name_title_img">
               "
               <span style={{ fontWeight: "800", color: "var(--accent)" }}>
@@ -422,6 +451,8 @@ const About = () => {
           <div className="trust_strip_cont cont">
             <div
               className="trust_strip_item"
+              data-aos="fade-up"
+              data-aos-delay="100"
               style={{ background: "var(--white)" }}
             >
               <div className="trust_icon">
@@ -434,6 +465,8 @@ const About = () => {
 
             <div
               className="trust_strip_item"
+              data-aos="fade-up"
+              data-aos-delay="200"
               style={{ background: "var(--white)" }}
             >
               <div className="trust_icon">
@@ -446,6 +479,8 @@ const About = () => {
 
             <div
               className="trust_strip_item"
+              data-aos="fade-up"
+              data-aos-delay="300"
               style={{ background: "var(--white)" }}
             >
               <div className="trust_icon">
@@ -458,6 +493,8 @@ const About = () => {
 
             <div
               className="trust_strip_item"
+              data-aos="fade-up"
+              data-aos-delay="400"
               style={{ background: "var(--white)" }}
             >
               <div className="trust_icon">
@@ -475,7 +512,11 @@ const About = () => {
 
       <div className="parent  doctors_parents_lady_dr">
         <div className="cont doctors_cont_lady_dr">
-          <div className="right_doctors_parents">
+          <div
+            className="right_doctors_parents"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
             <h2>Dr. Lucy Bhola</h2>
             <span className="doctor_name_title">
               MDS – Periodontist and Oral Implantologist
@@ -514,7 +555,11 @@ const About = () => {
             </ul> */}
           </div>
 
-          <div className="left_doctors_parents bg-img-cover">
+          <div
+            className="left_doctors_parents bg-img-cover"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
             {/* <p className="doctor_name_title_img">
               "
               <span style={{ fontWeight: "800", color: "var(--accent)" }}>
@@ -531,6 +576,8 @@ const About = () => {
           <div className="trust_strip_cont cont">
             <div
               className="trust_strip_item"
+              data-aos="fade-up"
+              data-aos-delay="100"
               style={{ background: "var(--background)" }}
             >
               <div className="trust_icon">
@@ -543,6 +590,8 @@ const About = () => {
 
             <div
               className="trust_strip_item"
+              data-aos="fade-up"
+              data-aos-delay="200"
               style={{ background: "var(--background)" }}
             >
               <div className="trust_icon">
@@ -555,6 +604,8 @@ const About = () => {
 
             <div
               className="trust_strip_item"
+              data-aos="fade-up"
+              data-aos-delay="300"
               style={{ background: "var(--background)" }}
             >
               <div className="trust_icon">
@@ -567,6 +618,8 @@ const About = () => {
 
             <div
               className="trust_strip_item"
+              data-aos="fade-up"
+              data-aos-delay="400"
               style={{ background: "var(--background)" }}
             >
               <div className="trust_icon">
@@ -581,9 +634,15 @@ const About = () => {
       </div>
 
       <div className="parent founder_note_parent">
+
+        <div className="about_overlay"></div>
         <div className="cont founder_note_cont">
-          <div className="founder_left_section">
-            <h1>A Note from Our Specialists</h1>
+          <div
+            className="founder_left_section"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <h1>A Note from Our <span className="strongg">Specialists</span></h1>
             <p>
               Denza Dental is a premium dental clinic located in Kharadi, Pune,
               dedicated to delivering precise, ethical, and patient-centered
@@ -626,7 +685,11 @@ const About = () => {
             </div>
           </div>
 
-          <div className="founder_right_section">
+          <div
+            className="founder_right_section"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
             <div className="image-frame">
               <img src={afterImg} alt="Dr. Nashid" className="doctor-img" />
             </div>
@@ -675,7 +738,7 @@ const About = () => {
         </div>
       </div> */}
 
-      <div className="parent about_dr_parent">
+      {/* <div className="parent about_dr_parent">
         <div className="cont about_dr_cont">
           <div className="right-section">
             <div className="image-frame">
@@ -702,13 +765,16 @@ const About = () => {
             </p>
           </div>
         </div>
-      </div>
+      </div> */}
 
       <div className="parent highlight_parent">
         <div className="cont highlight_cont">
-          <h2>At Denza Dental, the experience goes beyond treatment. </h2>
+          <h2 data-aos="fade-up">
+            At <span className="strongg">Denza Dental</span>, the experience
+            goes beyond treatment.
+          </h2>
 
-          <p>
+          <p data-aos="fade-up" data-aos-delay="100">
             Every detail—from consultation to completion—is designed to make
             patients feel comfortable, informed, and confident in their care.
           </p>
@@ -719,10 +785,14 @@ const About = () => {
 
       <div className="parent before_after_parent">
         <div className="cont before_after_cont">
-          <h2>Real People. Real Results.</h2>
+          <h2 data-aos="fade-up">
+            Real People <span className="strongg">Real Results</span>.
+          </h2>
           <p></p>
           <div
             className="beforeAfter"
+            data-aos="fade-up"
+            data-aos-delay="100"
             ref={containerRef}
             onMouseMove={(e) => e.buttons === 1 && handleMove(e)}
             onMouseDown={handleMove}
@@ -750,12 +820,18 @@ const About = () => {
 
       <div class="why_choose_parent bg-img-cover parent">
         <div class="why_choose_cont cont">
-          <h1>Frequently Asked Questions </h1>
+          <h1 data-aos="fade-up">
+            Frequently Asked <span className="strongg">Questions</span>
+          </h1>
           <div className="wc_left_right">
             <div class="wc_left">
               <div class="accordian">
                 {accordianContent?.map((item, index) => (
-                  <div class="accordian_item">
+                  <div
+                    class="accordian_item"
+                    data-aos="fade-up"
+                    data-aos-delay={index * 100}
+                  >
                     <div
                       class="accordian_title"
                       onClick={() => setLeftAccordion(index)}
@@ -773,7 +849,7 @@ const About = () => {
                       }
                     >
                         <div class="left">
-                          <h1> {item.title} </h1> <p>{item.description}</p>
+                          <p>{item.description}</p>
                         </div>
                         <div class="rg_image">
                           <img src={img4} alt="" />
