@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./DentalTourism.scss";
+import AOS from "aos";
+import "aos/dist/aos.css";
 import img from "../../assets/about_page/woman_dr.jpg";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
@@ -31,6 +33,15 @@ import laserImage from "../../assets/service/seervice2.webp";
 
 const DentalTourism = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    AOS.init({
+      duration: 900,
+      once: false,
+      offset: 120,
+    });
+    AOS.refresh();
+  }, []);
 
   const services = [
     {
@@ -273,23 +284,7 @@ const DentalTourism = () => {
 
         <meta property="og:locale" content="en_IN" />
       </Helmet>
-{/* 
-      <div className="parent dental_tourish_parent">
-        <div className="overlay"></div>
 
-        <div className="cont dental_tourish_cont">
-          <div className="hero_content">
-            <h1>
-              Dental Tourism in Pune – World-Class Dental Care at Denza
-              Dental{" "}
-            </h1>
-            <p>
-              Affordable, advanced, and globally trusted dental treatments in
-              India for international patients
-            </p>
-          </div>
-        </div>
-      </div> */}
 
       <PageTopBanner
         title="World-Class Dental Tourism in Pune"
@@ -298,14 +293,14 @@ const DentalTourism = () => {
       />
 
       <div className="parent denatl_tourism_about">
-        <div className="cont denatl_tourism_about_cont">
-          <div className="left_denatl_tourism">
+        <div className="cont denatl_tourism_about_cont" data-aos="fade-up">
+          <div className="left_denatl_tourism" >
             <img
               src={img}
               alt="Denza Dental specialist welcoming patients in Pune"
             />
           </div>
-          <div className="right_denatl_tourism">
+          <div className="right_denatl_tourism" >
             <h2>
               International Standards. Indian Hospitality. Exceptional Smiles.
             </h2>
@@ -325,7 +320,7 @@ const DentalTourism = () => {
       </div>
 
       <div className="parent dental_tourish_quote_parent">
-        <div className="cont dental_tourish_quote_cont">
+        <div className="cont dental_tourish_quote_cont" data-aos="fade-up">
           <h3>"Recognized as the Best Dental Clinic in Kharadi, Pune"</h3>
           <p>
             International Smile Makeovers and Dental Implants — trusted by
@@ -339,7 +334,7 @@ const DentalTourism = () => {
 
       <section className="form_landscape_parent">
         <div className="cont form_landscape_cont">
-          <div className="treatment_form_card">
+          <div className="treatment_form_card" data-aos="fade-up">
             <div className="form_header_group">
               <span className="tourism-eyebrow">Start with a conversation</span>
               <h3 className="form_heading">
@@ -507,12 +502,11 @@ const DentalTourism = () => {
       </section>
 
       <section
-        className="tourism-why-choose"
+        className="tourism-why-choose parent"
         aria-labelledby="tourism-why-choose-heading"
       >
         <div className="tourism-why-choose__container cont">
-          <div className="tourism-why-choose__header">
-            <span className="tourism-eyebrow">Why choose Denza Dental</span>
+          <div className="tourism-why-choose__header" data-aos="fade-up">
             <h2 id="tourism-why-choose-heading">
               Global expertise, care that feels personal
             </h2>
@@ -524,10 +518,12 @@ const DentalTourism = () => {
           </div>
 
           <div className="tourism-why-choose__grid">
-            {services.map((service) => (
+            {services.map((service, index) => (
               <article
                 className="tourism-why-choose__card"
                 key={service.title}
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
               >
                 <img src={service.image} alt="" aria-hidden="true" />
                 <div
@@ -545,7 +541,7 @@ const DentalTourism = () => {
       </section>
 
       <div className="parent dental_tourish_quote_parent">
-        <div className="cont dental_tourish_quote_cont">
+        <div className="cont dental_tourish_quote_cont" data-aos="fade-up">
           <h3>"Kharadi's Most Trusted Clinic for International Patients"</h3>
           <p>
             <b>Denza Dental</b> is recognized as the <b>Best Dental Clinic</b>{" "}
@@ -559,12 +555,12 @@ const DentalTourism = () => {
 
       {/* steps */}
 
-      <section className="steps_parent">
-        <div className="cont steps_cont">
-          <div className="tourism-section-heading">
-            <span className="tourism-eyebrow">
-              From first contact to follow-up
-            </span>
+      <section className="steps_parent parent">
+        <div className="dentaltourism_overlay bg-img-cover"></div>
+
+        <div className="cont steps_cont cont">
+          <div className="tourism-section-heading" data-aos="fade-up">
+            
             <h2>Patient Journey</h2>
             <p>
               We help you understand each stage before you travel, so you can
@@ -572,19 +568,19 @@ const DentalTourism = () => {
             </p>
           </div>
           <div className="steps_row">
-            <div className="step">
+            <div className="step" data-aos="fade-up" data-aos-delay="100">
               <div className="step_circle">1</div>
               <h4 className="step_title">Online Consultation</h4>
               <p className="step_desc">Share reports & get expert advice </p>
             </div>
 
-            <div className="step">
+            <div className="step" data-aos="fade-up" data-aos-delay="200">
               <div className="step_circle">2</div>
               <h4 className="step_title">Treatment Plan</h4>
               <p className="step_desc">Transparent cost & planning</p>
             </div>
 
-            <div className="step">
+            <div className="step" data-aos="fade-up" data-aos-delay="300">
               <div className="step_circle">3</div>
               <h4 className="step_title">Arrival & Welcome</h4>
               <p className="step_desc">
@@ -593,13 +589,13 @@ const DentalTourism = () => {
               </p>
             </div>
 
-            <div className="step">
+            <div className="step" data-aos="fade-up" data-aos-delay="400">
               <div className="step_circle">4</div>
               <h4 className="step_title">Treatment</h4>
               <p className="step_desc">Advanced care in Pune </p>
             </div>
 
-            <div className="step">
+            <div className="step" data-aos="fade-up" data-aos-delay="500">
               <div className="step_circle">5</div>
               <h4 className="step_title">Follow-up</h4>
               <p className="step_desc">Ongoing support after return</p>
@@ -612,7 +608,7 @@ const DentalTourism = () => {
 
       <section className="specialty_cards_section">
         <div className="cont specialty_cards_cont">
-          <div className="tourism-section-heading">
+          <div className="tourism-section-heading" data-aos="fade-up">
             <span className="tourism-eyebrow">
               Care tailored to your needs
             </span>
@@ -628,6 +624,8 @@ const DentalTourism = () => {
                 key={index}
                 className="specialty_card"
                 style={{ backgroundImage: `url(${card.image})` }}
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
               >
                 <div className="specialty_card_overlay" />
                 <div className="specialty_card_label">{card.label}</div>
@@ -644,50 +642,52 @@ const DentalTourism = () => {
           src={clnic_img}
           alt="Modern treatment room at Denza Dental Center in Pune"
           className="clinic_img"
+          data-aos="fade-up"
         />
       </div>
 
       <div className="faq_section">
-        <div className="faq_header">
-          <span className="tourism-eyebrow">Good to know</span>
-          <h2>
+        <div className="faq_content" data-aos="fade-up">
+          <h2 data-aos="fade-up" data-aos-delay="100">
             Frequently Asked <span className="strongg">Questions</span>
           </h2>
-          <p>
-            Answers to common questions about planning dental care in Pune.
-          </p>
-        </div>
-
-        <div className="faq_list">
-          {faqs.map((item, index) => {
-            const isOpen = openFaq === index;
-            return (
-              <div
-                key={index}
-                className={`faq_item ${isOpen ? "open" : ""}`}
-              >
-                <button
-                  aria-controls={`dental-tourism-faq-${index}`}
-                  aria-expanded={isOpen}
-                  className="faq_question"
-                  onClick={() => toggleFaq(index)}
-                  type="button"
-                >
-                  <span>{item.question}</span>
-                  <span className="faq_toggle" aria-hidden="true">
-                    {isOpen ? "−" : "+"}
-                  </span>
-                </button>
-                <div
-                  aria-hidden={!isOpen}
-                  className="faq_answer"
-                  id={`dental-tourism-faq-${index}`}
-                >
-                  <p>{item.answer}</p>
-                </div>
-              </div>
-            );
-          })}
+          <div className="faq_list">
+            <div className="accordian">
+              {faqs.map((item, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <div
+                    className="accordian_item"
+                    key={item.question}
+                    data-aos="fade-up"
+                    data-aos-delay={index * 80}
+                  >
+                    <button
+                      aria-controls={`dental-tourism-faq-${index}`}
+                      aria-expanded={isOpen}
+                      className="accordian_title"
+                      onClick={() => toggleFaq(index)}
+                      type="button"
+                    >
+                      <h3>{item.question}</h3>
+                      <span className="count" aria-hidden="true">
+                        {isOpen ? "−" : "+"}
+                      </span>
+                    </button>
+                    <div
+                      aria-hidden={!isOpen}
+                      className={`accordian_desc ${isOpen ? "active" : ""}`}
+                      id={`dental-tourism-faq-${index}`}
+                    >
+                      <div className="left">
+                        <p>{item.answer}</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
 

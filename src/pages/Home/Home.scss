@@ -716,6 +716,8 @@
         align-items: start;
         gap: var(--unit);
         padding: var(--unit);
+        background-color: var(--white);
+        border-radius: calc(var(--unit) / 2);
 
         .image {
           width: 100%;

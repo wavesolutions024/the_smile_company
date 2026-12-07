@@ -327,11 +327,12 @@
   font-size: 1rem;
   transition: all 0.25s ease;
   text-decoration: none;
+  
 }
 
 .cta_primary {
-  background: var(--accent);
-  color: white;
+  background: var(--accent) !important;
+  color: white !important ;
   border: 1px solid transparent;
 }
 
@@ -344,12 +345,12 @@
 
 .cta_secondary {
   background: transparent;
-  color: var(--accent);
-  border: 1px solid var(--accent);
+  color: var(--accent) !important;
+  border: 1px solid var(--accent) !important;
 }
 
 .cta_secondary:hover {
-  color: var (--accent2);
+  color: var(--white) !important;
   border-color: var(--accent2);
 }
 

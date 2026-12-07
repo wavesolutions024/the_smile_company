@@ -391,7 +391,7 @@ const OurWork = () => {
             <div className="cta_buttons">
               <Link to="/contact-us" className="cta_primary">
                 Book a consultation
-              </Link>
+              </Link> 
               <a
                 href="https://wa.me/7028131132"
                 target="_blank"
