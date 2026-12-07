@@ -1,11 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import PageTopBanner from "../../comp/page_top/PageTopBanner";
-import smileDesignImage from "../../assets/smile_designing.jpeg";
-import veneersImage from "../../assets/home/img_smile.jpeg";
-import implantsImage from "../../assets/service/service4.webp";
-import rehabilitationImage from "../../assets/full_mouth.jpeg";
-import bracesImage from "../../assets/service/seervice2.webp";
+import smileDesignImage from "../../assets/service/Smile_design.jpeg";
+import veneersImage from "../../assets/service/veneers.jpeg";
+import implantsImage from "../../assets/service/dental_implants.jpeg";
+import rehabilitationImage from "../../assets/service/full mouth-rehabilitation.jpg";
+import bracesImage from "../../assets/service/Braces_Aligners.jpeg";
 import rootCanalImage from "../../assets/painless_root.jpeg";
 import kidsImage from "../../assets/service/service1.webp";
 import digitalScansImage from "../../assets/hero_section/clinic_img1.jpg";
