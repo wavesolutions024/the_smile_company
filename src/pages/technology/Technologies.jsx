@@ -2,11 +2,11 @@ import { Link } from "react-router-dom";
 import "./Technologies.scss";
 import cbctImage from "../../assets/hero_section/clinic_img1.jpg";
 import scanningImage from "../../assets/technology/img16.webp";
-import lasersImage from "../../assets/hero_section/clinic_img2.jpg";
-import gbtCleaningImage from "../../assets/hero_section/clinic_img3.jpg";
-import gbtMachineImage from "../../assets/technology/teeth.webp";
-import loupesImage from "../../assets/home/slider_img/slider_img1.jpg";
-import sedationImage from "../../assets/home/apointment_img.png";
+import lasersImage from "../../assets/technology/Dental lasers.png";
+import gbtCleaningImage from "../../assets/technology/GBT Cleaning — Guided Biofilm Therapy.png";
+import gbtMachineImage from "../../assets/technology/GBT Machine.png";
+import loupesImage from "../../assets/technology/Dental_Loupes.png";
+import sedationImage from "../../assets/technology/laugh.png";
 import PageTopBanner from "../../comp/page_top/PageTopBanner";
 
 const technologies = [
