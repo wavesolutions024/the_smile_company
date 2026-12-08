@@ -8,23 +8,32 @@
   background-color: transparent;
 
   &.active {
-    background-color: var(--accent);
-    animation: wipeDown 0.3s ease-in-out forwards;
+   
+    // animation: wipeDown 0.3s ease-in-out forwards;
 
-    @keyframes wipeDown {
-      0% {
-        top: -100%;
-      }
-      100% {
-        top: 0;
-      }
+    .header_inner{
+      background-color: #ffe3ce59;
+  border: 1px solid white;
+        // background-color: red;
+
+        .main_nav{
+          a{
+            color: rgb(73, 8, 8);
+          }
+        }
+
+        .header_actions{
+          .phone_link{
+            color: rgb(73, 8, 8);
+          }
+
+          .book_btn{
+            border: 1px solid rgb(73, 8, 8);
+             color: rgb(73, 8, 8);
+          }
+        }
     }
 
-    .header_inner {
-      .main_nav {
-        display: flex;
-      }
-    }
   }
 
   .header_inner {
@@ -32,7 +41,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0;
+    padding: 0px 8px;
+    border-radius: 25px;
+    border: 1px transparent;
 
     .logo_link {
       display: flex;
@@ -166,15 +177,15 @@
         justify-content: center;
         align-items: center;
         gap: 5px;
-        background-color: #ffd4d1;
+        // background-color: #ffd4d1;
         padding: 5px;
         cursor: pointer;
         border-radius: 5px;
 
         span {
-          height: 4px;
+          height: 3px;
           width: 30px;
-          background-color: var(--accent);
+          background-color: var(--bg_color);
         }
 
         .cross {
@@ -211,14 +222,60 @@
     width: 100%;
     display: none;
     position: absolute;
-    top: 100%;
-    left: 0;
+    top: 0;
+    left: 100%;
     background-color: var(--accent);
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
     padding: 10px;
-    gap: var(--unit);
+    height: 100svh;
+    gap: calc(var(--unit) + 5px);
+    transition: var(--trans);
+
+    &.active_header{
+      left: 0;
+    }
+
+   .nav_items{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    // gap: var(--unit);
+    width: 100%;
+
+    a{
+      width: 100%;
+      font-size: 20px;
+      padding: 10px 0px;
+      border-bottom: 1px solid #ffd4d17c;
+
+      &:last-child{
+        border: none;
+      }
+    }
+   }
+
+
+    .header{
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      img{
+        width: 200px;
+      }
+
+      .cross{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 44px;
+        color: white;
+      }
+    }
 
     a {
       color: var(--white);

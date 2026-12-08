@@ -64,21 +64,16 @@ const HeaderNew = () => {
     { label: "DENTAL TOURISM", to: "/dental-tourism" },
   ];
 
- 
-
   useEffect(() => {
     const handleScroll = () => {
       const shouldShow = window.scrollY > 80;
-      if (shouldShow  ) {
+      if (shouldShow) {
         setVisible(true);
-      }else if(location.pathname === "/blog-details/:blogId"){
-         setVisible(true);
-      }else{
-         setVisible(false);
-
+      } else if (location.pathname === "/blog-details/:blogId") {
+        setVisible(true);
+      } else {
+        setVisible(false);
       }
-      
-      
 
       if (window.scrollY <= 80 && location.pathname === "/") {
         setMobileOpen(false);
@@ -235,17 +230,9 @@ const HeaderNew = () => {
             className="hamburger"
             onClick={() => setMobileOpen((prev) => !prev)}
           >
-            {!mobileOpen ? (
-              <>
-                <span></span>
-                <span></span>
-                <span></span>
-              </>
-            ) : (
-              <div className="cross">
-                <RxCross2 />
-              </div>
-            )}
+            <span></span>
+            <span></span>
+            <span></span>
           </div>
           <a href="tel:+917028131132 " className="phone_link">
             +91 7028 131 132
@@ -256,11 +243,17 @@ const HeaderNew = () => {
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="mobile_header">
-          {navItems.map((item) => renderTopLevel(item, true))}
+      <div className={mobileOpen ? "mobile_header active_header" : "mobile_header"}>
+        <div class="header">
+          <img src={logo} alt="" />
+          <span class="cross" onClick={()=>setMobileOpen(false)}>
+            <RxCross2 />
+          </span>
         </div>
-      )}
+       <div class="nav_items">
+         {navItems.map((item) => renderTopLevel(item, true))}
+       </div>
+      </div>
     </header>
   );
 };
