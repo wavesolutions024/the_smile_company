@@ -9,15 +9,15 @@ import gallery1 from "../../../assets/about_page/after1.webp";
 import img4 from "../../../assets/about_section/img5.webp";
 import PageTopBanner from "../../../comp/page_top/PageTopBanner";
 import { Helmet } from "react-helmet";
-import slide_img1 from "../../../assets/home/slider_img/slider_img1.jpg";
-import slide_img2 from "../../../assets/home/slider_img/slider_img2.jpeg";
-import slide_img3 from "../../../assets/home/slider_img/slider_img3.jpeg";
-import slide_img4 from "../../../assets/home/slider_img/slider_img4.jpeg";
-import slide_img5 from "../../../assets/home/slider_img/slider_img5.jpeg";
-import slide_img6 from "../../../assets/home/slider_img/slider_img6.jpeg";
-import slide_img7 from "../../../assets/home/slider_img/slider_img7.jpeg";
-import slide_img8 from "../../../assets/home/slider_img/slider_img8.jpeg";
-import slide_img9 from "../../../assets/home/slider_img/slider_img9.jpeg";
+import slide_img1 from "../../../assets/home/slider_img/sliderimg1.jpg";
+import slide_img2 from "../../../assets/home/slider_img/sliderimg2.jpeg";
+import slide_img3 from "../../../assets/home/slider_img/sliderimg3.jpeg";
+import slide_img4 from "../../../assets/home/slider_img/sliderimg4.jpeg";
+import slide_img5 from "../../../assets/home/slider_img/sliderimg5.jpeg";
+import slide_img6 from "../../../assets/home/slider_img/sliderimg6.jpeg";
+import slide_img7 from "../../../assets/home/slider_img/sliderimg7.jpeg";
+import slide_img8 from "../../../assets/home/slider_img/sliderimg8.jpeg";
+import slide_img9 from "../../../assets/home/slider_img/sliderimg9.jpeg";
 
 const Cbct = () => {
   const [openFaq, setOpenFaq] = useState(null);
