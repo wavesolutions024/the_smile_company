@@ -15,15 +15,15 @@ import icon2 from "../../assets/about_section/medicine.png";
 import icon3 from "../../assets/about_section/doctor.png";
 // import doctorImg from "../../assets/about_page/woman_dr.jpg";
 
-import slide_img1 from "../../assets/home/slider_img/slider_img1.jpg";
-import slide_img2 from "../../assets/home/slider_img/slider_img2.jpeg";
-import slide_img3 from "../../assets/home/slider_img/slider_img3.jpeg";
-import slide_img4 from "../../assets/home/slider_img/slider_img4.jpeg";
-import slide_img5 from "../../assets/home/slider_img/slider_img5.jpeg";
-import slide_img6 from "../../assets/home/slider_img/slider_img6.jpeg";
-import slide_img7 from "../../assets/home/slider_img/slider_img7.jpeg";
-import slide_img8 from "../../assets/home/slider_img/slider_img8.jpeg";
-import slide_img9 from "../../assets/home/slider_img/slider_img9.jpeg";
+import slide_img1 from "../../assets/home/slider_img/sliderimg1.jpg";
+import slide_img2 from "../../assets/home/slider_img/sliderimg2.jpeg";
+import slide_img3 from "../../assets/home/slider_img/sliderimg3.jpeg";
+import slide_img4 from "../../assets/home/slider_img/sliderimg4.jpeg";
+import slide_img5 from "../../assets/home/slider_img/sliderimg5.jpeg";
+import slide_img6 from "../../assets/home/slider_img/sliderimg6.jpeg";
+import slide_img7 from "../../assets/home/slider_img/sliderimg7.jpeg";
+import slide_img8 from "../../assets/home/slider_img/sliderimg8.jpeg";
+import slide_img9 from "../../assets/home/slider_img/sliderimg9.jpeg";
 
 // revuiews
 import review1 from "../../assets/googel_reviews/review1.png";
@@ -31,12 +31,12 @@ import review2 from "../../assets/googel_reviews/review2.png";
 import review3 from "../../assets/googel_reviews/review3.png";
 import review4 from "../../assets/googel_reviews/review4.png";
 
-import adv_tech from "../../assets/why_choose_home/adv_tech.png";
-import inter_exp from "../../assets/why_choose_home/inter_exp.jpg";
-import kharadi_last from "../../assets/why_choose_home/kharadi_last_point.jpg";
-import patient_comfort from "../../assets/why_choose_home/patient_comfort.jpg";
-import safe_hygien from "../../assets/why_choose_home/safe_n_hygeine.png";
-import transperent from "../../assets/why_choose_home/transperent_n_ethical_care.jpg";
+import adv_tech from "../../assets/why_choose_home/advtech.png";
+import inter_exp from "../../assets/why_choose_home/interexp.jpg";
+import kharadi_last from "../../assets/why_choose_home/kharadilastpoint.jpg";
+import patient_comfort from "../../assets/why_choose_home/patientcomfort.jpg";
+import safe_hygien from "../../assets/why_choose_home/safenhygeine.png";
+import transperent from "../../assets/why_choose_home/transperentnethicalcare.jpg";
 
 import { Link } from "react-router-dom";
 import { IoArrowForwardOutline } from "react-icons/io5";
