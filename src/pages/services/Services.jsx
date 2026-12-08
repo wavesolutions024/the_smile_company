@@ -7,7 +7,7 @@ import implantsImage from "../../assets/service/dental_implants.jpeg";
 import rehabilitationImage from "../../assets/service/full mouth-rehabilitation.jpg";
 import bracesImage from "../../assets/service/Braces_Aligners.jpeg";
 import rootCanalImage from "../../assets/painless_root.jpeg";
-import kidsImage from "../../assets/service/service1.webp";
+import kidsImage from "../../assets/service/kids_dentistry.jpeg";
 import digitalScansImage from "../../assets/hero_section/clinic_img1.jpg";
 import scalingImage from "../../assets/service/service3.webp";
 import whiteningImage from "../../assets/home/smile_img.webp";
