@@ -8,7 +8,7 @@ import Appointment from "../../comp/appointment/Appointment";
 import abt_img from "../../assets/home/smile_img.webp";
 // import img5 from "../../assets/about_section/img4.webp";
 // import img4 from "../../assets/about_section/img5.webp";
-import sirimg from "../../assets/home/sir_img.jpg";
+import sirimg from "../../assets/home/sirimg.jpg";
 import mam_img from "../../assets/home/mam_img.png";
 import icon1 from "../../assets/about_section/medical-symbol.png";
 import icon2 from "../../assets/about_section/medicine.png";
