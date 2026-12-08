@@ -6,14 +6,14 @@ import Button from "../../comp/button/Button";
 import Appointment from "../../comp/appointment/Appointment";
 // import abt_img from "../../assets/about_section/img5.webp";
 import abt_img from "../../assets/home/smile_img.webp";
-import img5 from "../../assets/about_section/img4.webp";
-import img4 from "../../assets/about_section/img5.webp";
-import sir_img from "../../assets/home/sir_img.jpg";
+// import img5 from "../../assets/about_section/img4.webp";
+// import img4 from "../../assets/about_section/img5.webp";
+import sirimg from "../../assets/home/sir_img.jpg";
 import mam_img from "../../assets/home/mam_img.png";
 import icon1 from "../../assets/about_section/medical-symbol.png";
 import icon2 from "../../assets/about_section/medicine.png";
 import icon3 from "../../assets/about_section/doctor.png";
-import doctorImg from "../../assets/about_page/woman_dr.jpg";
+// import doctorImg from "../../assets/about_page/woman_dr.jpg";
 
 import slide_img1 from "../../assets/home/slider_img/slider_img1.jpg";
 import slide_img2 from "../../assets/home/slider_img/slider_img2.jpeg";
@@ -545,7 +545,7 @@ const Home = () => {
             {/* Left Images */}
             <div className="dentists_images">
               <div className="img_box">
-                <img src={sir_img} alt="Doctor" />
+                <img src={sirimg} alt="Doctor" />
               </div>
 
               <div className="img_box">
