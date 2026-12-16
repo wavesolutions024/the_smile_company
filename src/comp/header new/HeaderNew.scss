@@ -8,32 +8,30 @@
   background-color: transparent;
 
   &.active {
-   
     // animation: wipeDown 0.3s ease-in-out forwards;
 
-    .header_inner{
-      background-color: #ffe3ce59;
-  border: 1px solid white;
-        // background-color: red;
+    .header_inner {
+      background-color: #ffe3cee0;
+      border: 2px solid white;
+      // background-color: red;
 
-        .main_nav{
-          a{
-            color: rgb(73, 8, 8);
-          }
+      .main_nav {
+        a {
+          color: rgb(73, 8, 8);
+        }
+      }
+
+      .header_actions {
+        .phone_link {
+          color: rgb(73, 8, 8);
         }
 
-        .header_actions{
-          .phone_link{
-            color: rgb(73, 8, 8);
-          }
-
-          .book_btn{
-            border: 1px solid rgb(73, 8, 8);
-             color: rgb(73, 8, 8);
-          }
+        .book_btn {
+          border: 1px solid rgb(73, 8, 8);
+          color: rgb(73, 8, 8);
         }
+      }
     }
-
   }
 
   .header_inner {
@@ -129,7 +127,6 @@
                 text-align: left;
                 justify-content: flex-start;
                 width: 100%;
-           
               }
             }
           }
@@ -233,42 +230,41 @@
     gap: calc(var(--unit) + 5px);
     transition: var(--trans);
 
-    &.active_header{
+    &.active_header {
       left: 0;
     }
 
-   .nav_items{
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    // gap: var(--unit);
-    width: 100%;
-
-    a{
+    .nav_items {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      // gap: var(--unit);
       width: 100%;
-      font-size: 20px;
-      padding: 10px 0px;
-      border-bottom: 1px solid #ffd4d17c;
 
-      &:last-child{
-        border: none;
+      a {
+        width: 100%;
+        font-size: 20px;
+        padding: 10px 0px;
+        border-bottom: 1px solid #ffd4d17c;
+
+        &:last-child {
+          border: none;
+        }
       }
     }
-   }
 
-
-    .header{
+    .header {
       width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
 
-      img{
+      img {
         width: 200px;
       }
 
-      .cross{
+      .cross {
         display: flex;
         justify-content: center;
         align-items: center;

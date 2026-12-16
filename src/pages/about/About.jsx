@@ -22,7 +22,7 @@ import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import img from "../../assets/about_page/woman_dr.jpg";
-import male_dr from "../../assets/about_page/dr_image_man (2).jpg";
+import male_dr from "../../assets/home/sirimg.jpg";
 import { Helmet } from "react-helmet";
 import AOS from "aos";
 import "aos/dist/aos.css";
