@@ -5,7 +5,7 @@ import HeroSection from "../../comp/Hero_section/HeroSection";
 import Button from "../../comp/button/Button";
 import Appointment from "../../comp/appointment/Appointment";
 // import abt_img from "../../assets/about_section/img5.webp";
-import abt_img from "../../assets/home/smile_img.webp";
+import abt_img from "../../assets/home/creating beautiful smile.png";
 // import img5 from "../../assets/about_section/img4.webp";
 // import img4 from "../../assets/about_section/img5.webp";
 import sirimg from "../../assets/home/sirimg.jpg";
@@ -49,10 +49,26 @@ import {
   FaStar,
 } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
-import before from "../../assets/before_after/before.jpg";
-import after from "../../assets/before_after/after.jpg";
-import aboutBefore from "../../assets/about_page/before1.webp";
-import aboutAfter from "../../assets/about_page/after1.webp";
+import before1 from "../../assets/home/b-f/1-1.jpg";
+import after1 from "../../assets/home/b-f/1-2.jpg";
+import before2 from "../../assets/home/b-f/2-1.jpg";
+import after2 from "../../assets/home/b-f/2-2.jpg";
+import before3 from "../../assets/home/b-f/3-1.jpg";
+import after3 from "../../assets/home/b-f/3-2.jpg";
+import before4 from "../../assets/home/b-f/4-1.jpg";
+import after4 from "../../assets/home/b-f/4-2.jpg";
+import before5 from "../../assets/home/b-f/5-1.jpg";
+import after5 from "../../assets/home/b-f/5-2.jpg";
+import before6 from "../../assets/home/b-f/6-1.jpg";
+import after6 from "../../assets/home/b-f/6-2.jpg";
+import before7 from "../../assets/home/b-f/7-1.jpg";
+import after7 from "../../assets/home/b-f/7-2.jpg";
+import before8 from "../../assets/home/b-f/8-1.jpg";
+import after8 from "../../assets/home/b-f/8-2.jpg";
+import before9 from "../../assets/home/b-f/9-1.jpg";
+import after9 from "../../assets/home/b-f/9-3.jpg";
+import before10 from "../../assets/home/b-f/10-1.jpg";
+import after10 from "../../assets/home/b-f/10-2.jpg";
 import CountUp from "react-countup";
 import { useInView } from "react-intersection-observer";
 
@@ -192,8 +208,16 @@ const Home = () => {
   ];
 
   const data = [
-    { before, after },
-    { before: aboutBefore, after: aboutAfter },
+    { before: before1, after: after1 },
+    { before: before2, after: after2 },
+    { before: before3, after: after3 },
+    { before: before4, after: after4 },
+    { before: before5, after: after5 },
+    { before: before6, after: after6 },
+    { before: before7, after: after7 },
+    { before: before8, after: after8 },
+    { before: before9, after: after9 },
+    { before: before10, after: after10 },
   ];
 
   const counter = [
@@ -761,7 +785,7 @@ const Home = () => {
             </div>
 
             <Swiper
-              modules={[Navigation]}
+              modules={[Navigation, Autoplay]}
               spaceBetween={20}
               slidesPerView={1.8}
               navigation={{

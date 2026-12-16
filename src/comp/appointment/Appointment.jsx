@@ -1,7 +1,7 @@
 import React, { useState, useRef } from "react";
 import "./Appointment.scss";
 import { IoArrowForward } from "react-icons/io5";
-import appointmentImage from "../../assets/hero_section/clinic_img2.jpg";
+import appointmentImage from "../../assets/appointment/begin_your_smile_journey.jpeg";
 import { FaUser, FaEnvelope } from "react-icons/fa";
 import { BsFillCalendarDateFill } from "react-icons/bs";
 

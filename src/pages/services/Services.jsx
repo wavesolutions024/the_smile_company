@@ -10,7 +10,7 @@ import rootCanalImage from "../../assets/painless_root.jpeg";
 import kidsImage from "../../assets/service/kids_dentistry.jpeg";
 import digitalScansImage from "../../assets/hero_section/clinic_img1.jpg";
 import scalingImage from "../../assets/service/service3.webp";
-import whiteningImage from "../../assets/home/smile_img.webp";
+import whiteningImage from "../../assets/service/creating beautiful smile.png";
 import "./Services.scss";
 
 const services = [

@@ -208,7 +208,11 @@ const About = () => {
 
       <div className="parent about_dr_parent">
         <div className="cont about_dr_cont">
-          <div className="right-section" data-aos="fade-up" data-aos-delay="100">
+          <div
+            className="right-section"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
             <div className="image-frame">
               <img src={afterImg} alt="Dr. Nashid" className="doctor-img" />
             </div>
@@ -272,7 +276,7 @@ const About = () => {
             data-aos="fade-up"
             data-aos-delay="100"
           >
-            {/* <div src={male_dr} alt="Dr. Hemant Suresh Thodsare" /> */}
+            <div src={male_dr} alt="Dr. Hemant Suresh Thodsare" />
             <p className="doctor_name_title_img">
               "
               <span style={{ fontWeight: "800", color: "var(--accent)" }}>
@@ -340,7 +344,11 @@ const About = () => {
         {/* trust strip */}
         <div className="trust_strip_parent parent">
           <div className="trust_strip_cont cont">
-            <div className="trust_strip_item" data-aos="fade-up" data-aos-delay="100">
+            <div
+              className="trust_strip_item"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
               <div className="trust_icon">
                 <FaClock />
               </div>
@@ -349,7 +357,11 @@ const About = () => {
               </div>
             </div>
 
-            <div className="trust_strip_item" data-aos="fade-up" data-aos-delay="200">
+            <div
+              className="trust_strip_item"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
               <div className="trust_icon">
                 <FaUserGraduate />
               </div>
@@ -358,7 +370,11 @@ const About = () => {
               </div>
             </div>
 
-            <div className="trust_strip_item" data-aos="fade-up" data-aos-delay="300">
+            <div
+              className="trust_strip_item"
+              data-aos="fade-up"
+              data-aos-delay="300"
+            >
               <div className="trust_icon">
                 <FaGlobe />
               </div>
@@ -367,7 +383,11 @@ const About = () => {
               </div>
             </div>
 
-            <div className="trust_strip_item" data-aos="fade-up" data-aos-delay="400">
+            <div
+              className="trust_strip_item"
+              data-aos="fade-up"
+              data-aos-delay="400"
+            >
               <div className="trust_icon">
                 <FaLaptopMedical />
               </div>
@@ -517,42 +537,32 @@ const About = () => {
             data-aos="fade-up"
             data-aos-delay="100"
           >
-            <h2>Dr. Lucy Bhola</h2>
+            <h2>Dr. Siddhi Rane</h2>
             <span className="doctor_name_title">
-              MDS – Periodontist and Oral Implantologist
+              Pediatric & Preventive Dentist
             </span>
             <p>
               <span style={{ fontWeight: "800", color: "var(--accent)" }}>
-                Dr. Lucy Bhola
+                Dr. Siddhi Rane
               </span>{" "}
-              is a dental professional with over 9 years of clinical experience,
-              specializing in periodontics and periodontal surgical procedures.
-              She has extensive clinical experience in scaling and root planing,
-              crown lengthening, periodontal flap surgeries, and mucogingival
-              surgeries. She completed her BDS from Awadh Dental College and
-              Hospital, Jamshedpur, and her MDS in Periodontics from Kalinga
-              Institute of Dental Sciences, KIIT University, Bhubaneswar. She
-              has been an active member of the Indian Society of Periodontology.
-              To further enhance her clinical expertise, she has attended
-              workshops on lasers in periodontics, basic implantology, and
-              microsurgical soft-tissue augmentation around natural teeth and
-              dental implants. She has also contributed to dental research, with
-              eight publications in national and international journals. Her
-              professional approach focuses on evidence-based periodontal care,
-              gum health, and the management of periodontal conditions to
-              support long-term oral health.
+              is a Pediatric and Preventive Dentist with over 6 years of clinical experience, specializing in comprehensive dental care for infants, children, and adolescents. She completed her BDS from Krishna Institute of Medical Sciences (KIMS), Karad, followed by her MDS in Pediatric and Preventive Dentistry from JSS Dental College and Hospital, JSSAHER, Mysuru. Her postgraduate research focused on Early Childhood Caries and infant formula feeding habits.
             </p>
-            {/* <ul style={{ paddingLeft: "18px" }}>
-              <li>
-                International Experience – Licensed Endodontist with Ministry of
-                Health, Kuwait
-              </li>
-              <li>10+ Years Experience</li>
-              <li>MDS – Conservative Dentistry & Endodontics</li>
-              <li>Ex-Assistant Professor</li>
 
-              <li>Member of IACDE </li>
-            </ul> */}
+            <p>
+             She strives to make every dental visit a reassuring experience for both children and parents, while helping families build healthy oral care habits that last a lifetime.
+            </p>
+            <ul style={{ paddingLeft: "18px" }}>
+              <li>
+              6+ Years of Clinical Experience
+              </li>
+              <li>Licenced Pediatric & Preventive Dentist</li>
+              <li>Preventive, Restorative & Pediatric Endodontic Treatments</li>
+              <li>Experience in Conscious Sedation Cases</li>
+
+              <li>Full-Mouth Rehabilitation Under General Anesthesia</li>
+              <li>Management of Dental Trauma</li>
+              <li>Postgraduate Research in Early Childhood Caries</li>
+            </ul> 
           </div>
 
           <div
@@ -560,15 +570,6 @@ const About = () => {
             data-aos="fade-up"
             data-aos-delay="200"
           >
-            {/* <p className="doctor_name_title_img">
-              "
-              <span style={{ fontWeight: "800", color: "var(--accent)" }}>
-                Dr. Devika
-              </span>{" "}
-              is recognized as one of the Best Cosmetic Dentists in Kharadi for
-              painless root canals and smile enhancement, reinforcing Denza
-              Dental's position as a Best Smile Makeover Clinic in Kharadi."
-            </p> */}
           </div>
         </div>
         {/* trust strip */}
@@ -584,7 +585,7 @@ const About = () => {
                 <FaClock />
               </div>
               <div>
-                <h3>9+ Years Clinical Experience</h3>
+                <h3>6+ Years of Clinical Experience</h3>
               </div>
             </div>
 
@@ -598,7 +599,7 @@ const About = () => {
                 <FaUserGraduate />
               </div>
               <div>
-                <h3>MDS Periodontist</h3>
+                <h3>Licenced Pediatric & Preventive Dentist</h3>
               </div>
             </div>
 
@@ -612,7 +613,7 @@ const About = () => {
                 <TbMicroscope />
               </div>
               <div>
-                <h3>Advanced Periodontal Care</h3>
+                <h3>Conscious Sedation Case Experience</h3>
               </div>
             </div>
 
@@ -626,7 +627,7 @@ const About = () => {
                 <FaLaptopMedical />
               </div>
               <div>
-                <h3>8 Research Publications</h3>
+                <h3>Management of Dental Trauma</h3>
               </div>
             </div>
           </div>
@@ -634,7 +635,6 @@ const About = () => {
       </div>
 
       <div className="parent founder_note_parent">
-
         <div className="about_overlay"></div>
         <div className="cont founder_note_cont">
           <div
@@ -642,7 +642,9 @@ const About = () => {
             data-aos="fade-up"
             data-aos-delay="100"
           >
-            <h1>A Note from Our <span className="strongg">Specialists</span></h1>
+            <h1>
+              A Note from Our <span className="strongg">Specialists</span>
+            </h1>
             <p>
               Denza Dental is a premium dental clinic located in Kharadi, Pune,
               dedicated to delivering precise, ethical, and patient-centered
@@ -848,12 +850,12 @@ const About = () => {
                           : "accordian_desc"
                       }
                     >
-                        <div class="left">
-                          <p>{item.description}</p>
-                        </div>
-                        <div class="rg_image">
-                          <img src={img4} alt="" />
-                        </div>
+                      <div class="left">
+                        <p>{item.description}</p>
+                      </div>
+                      <div class="rg_image">
+                        <img src={img4} alt="" />
+                      </div>
                     </div>
                   </div>
                 ))}

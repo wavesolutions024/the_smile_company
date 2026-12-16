@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import "./Technologies.scss";
-import cbctImage from "../../assets/hero_section/clinic_img1.jpg";
-import scanningImage from "../../assets/technology/img16.webp";
-import lasersImage from "../../assets/technology/Dental lasers.png";
+import cbctImage from "../../assets/technology/CBCT.jpeg";
+import scanningImage from "../../assets/technology/xray_intra_oral.jpeg";
+import lasersImage from "../../assets/technology/laser.jpeg";
 import gbtCleaningImage from "../../assets/technology/GBT Cleaning — Guided Biofilm Therapy.png";
-import gbtMachineImage from "../../assets/technology/GBT Machine.png";
+import gbtMachineImage from "../../assets/technology/GBT_Machine.jpeg";
 import loupesImage from "../../assets/technology/Dental_Loupes.png";
 import sedationImage from "../../assets/technology/laugh.png";
 import PageTopBanner from "../../comp/page_top/PageTopBanner";
